@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Website Resmi & Portal 4 Role - SOCIA ACADEMIA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins (Heading) & Nunito (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .font-heading, h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+        .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+        .hero-sky-bg {
+            background-image:
+                linear-gradient(90deg, rgba(4, 23, 48, .94) 0%, rgba(4, 23, 48, .82) 31%, rgba(4, 23, 48, .35) 57%, rgba(4, 23, 48, .08) 100%),
+                url('./socia-academia-hero.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            min-height: 620px;
+        }
+        @media (max-width: 767px) {
+            .hero-sky-bg {
+                background-image:
+                    linear-gradient(180deg, rgba(4, 23, 48, .88) 0%, rgba(4, 23, 48, .72) 48%, rgba(4, 23, 48, .52) 100%),
+                    url('./socia-academia-hero.png');
+                background-position: 58% center;
+                min-height: auto;
+            }
+        }
+        /* Penyelarasan visual dengan referensi Socia Academia */
+        header.sticky {
+            background: rgba(255, 250, 241, .97) !important;
+            border-color: rgba(226, 216, 198, .85) !important;
+            box-shadow: 0 8px 28px rgba(15, 42, 74, .08) !important;
+        }
+        #beranda .anim-card-float {
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(3, 20, 43, .28);
+        }
+        #beranda .anim-card-float > div:nth-child(2) > div {
+            min-height: 128px;
+        }
+        @media (min-width: 1024px) {
+            #beranda .font-heading#hero-headline { font-size: clamp(3.1rem, 4.2vw, 4.4rem); }
+        }
+        @media (max-width: 640px) {
+            #beranda { background-position: 60% center; }
+            #beranda .anim-card-float { padding: 1.1rem; }
+        }
+        /* Animasi Dinamis Hero ala Anime Sekolah */
+        @keyframes paperFloat1 {
+            0%, 100% { transform: translate(0, 0) rotate(-12deg); opacity: 0.85; }
+            50% { transform: translate(18px, -22px) rotate(8deg); opacity: 1; }
+        }
+        @keyframes paperFloat2 {
+            0%, 100% { transform: translate(0, 0) rotate(14deg); opacity: 0.75; }
+            50% { transform: translate(-22px, -16px) rotate(-6deg); opacity: 0.95; }
+        }
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes cloudDrift {
+            0% { transform: translateX(-10px); }
+            50% { transform: translateX(14px); }
+            100% { transform: translateX(-10px); }
+        }
+        @keyframes flagWave {
+            0%, 100% { transform: skewY(0deg); }
+            50% { transform: skewY(-4deg); }
+        }
+        @keyframes sparkPulse {
+            0%, 100% { opacity: 0.3; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.18); }
+        }
+        .anim-paper-1 { animation: paperFloat1 6.5s ease-in-out infinite; }
+        .anim-paper-2 { animation: paperFloat2 8s ease-in-out infinite; }
+        .anim-paper-3 { animation: paperFloat1 7.2s ease-in-out infinite reverse; }
+        .anim-card-float { animation: cardFloat 5s ease-in-out infinite; }
+        .anim-cloud { animation: cloudDrift 12s ease-in-out infinite; }
+        .anim-flag { transform-origin: left center; animation: flagWave 2.8s ease-in-out infinite; }
+        .anim-spark { animation: sparkPulse 2.4s ease-in-out infinite; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white pb-20 md:pb-0">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-[#fffaf1]/95 backdrop-blur-md border-b border-[#e8dfd0] shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <a href="#beranda" onclick="showView('public')" class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-sm shrink-0 p-1">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 10 L65 24 L80 24 L68 33 L72 47 L60 38 L48 47 L52 33 L40 24 L55 24 Z" fill="#0F2A4A"/>
+                            <path d="M18 40 C36 36, 50 42, 60 54 C70 42, 84 36, 102 40 L102 88 C84 82, 70 86, 60 98 C50 86, 36 82, 18 88 Z" fill="#047857"/>
+                            <path d="M25 46 C39 43, 51 48, 60 58 C69 48, 81 43, 95 46 L95 81 C81 77, 69 80, 60 90 C51 80, 39 77, 25 81 Z" fill="#FFFFFF"/>
+                            <path d="M60 58 L60 90" stroke="#047857" stroke-width="3"/>
+                            <path d="M14 90 C32 82, 48 86, 60 100 C72 86, 88 82, 106 90 L106 98 C88 90, 72 94, 60 108 C48 94, 32 90, 14 98 Z" fill="#0F2A4A"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div id="nav-brand-name" class="font-heading font-extrabold text-base sm:text-lg text-[#0F2A4A] tracking-tight truncate">SOCIA ACADEMIA</div>
+                        <div id="nav-brand-tagline" class="text-[11px] sm:text-xs font-semibold text-emerald-700 italic truncate">Learning Together, Growing Together</div>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-extrabold text-slate-700">
+                    <a href="#beranda" onclick="showView('public')" class="text-emerald-700 border-b-2 border-emerald-600 pb-0.5 transition">Beranda</a>
+                    <a href="#program" onclick="showView('public')" class="hover:text-emerald-700 transition">Kelas & Paket</a>
+                    <a href="#jadwal" onclick="showView('public')" class="hover:text-emerald-700 transition">Jadwal</a>
+                    <a href="#testimoni" onclick="showView('public')" class="hover:text-emerald-700 transition">Testimoni</a>
+                    <a href="#promo" onclick="showView('public')" class="hover:text-emerald-700 transition">Promo</a>
+                    <a href="#lokasi" onclick="showView('public')" class="hover:text-emerald-700 transition">Lokasi & Kontak</a>
+                </nav>
+
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <button onclick="openCartModal()" class="relative p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0F2A4A] transition" aria-label="Keranjang">
+                        <i class="fa-solid fa-cart-shopping text-base"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                    </button>
+                    <div id="auth-nav-area" class="flex items-center gap-1.5 sm:gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HALAMAN PUBLIK (TAMU & MEMBER)
+    =========================================== -->
+    <main id="public-view">
+        <!-- HERO SECTION (Cerita, Dinamis & Modern) -->
+        <section id="beranda" class="relative overflow-hidden hero-sky-bg text-white">
+            <!-- Dekorasi Langit, Awan, Kertas Melayang & Bendera -->
+            <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#FFFFFF 1px, transparent 1px); background-size: 32px 32px;"></div>
+            <div class="absolute -bottom-16 -left-16 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute top-10 right-10 w-64 h-64 rounded-full bg-white/15 blur-3xl pointer-events-none"></div>
+
+            <!-- Awan Halus Bergerak -->
+            <svg class="anim-cloud absolute top-6 left-[35%] w-64 h-24 opacity-25 pointer-events-none hidden md:block" viewBox="0 0 260 90" fill="none">
+                <path d="M20 70 Q50 30 95 45 Q125 10 175 35 Q215 20 245 70 Z" fill="#FFFFFF"/>
+            </svg>
+
+            <!-- Bendera Socia Academia Berkibar -->
+            <div class="absolute top-12 right-[28%] hidden lg:block pointer-events-none opacity-80">
+                <div class="relative w-24 h-28">
+                    <div class="w-1 h-28 bg-slate-200/80 rounded-full"></div>
+                    <div class="anim-flag absolute top-1 left-1 w-20 h-12 bg-emerald-800 border border-white/60 rounded-r-md shadow-md flex items-center justify-center">
+                        <i class="fa-solid fa-book-open text-white text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kertas-Kertas Melayang Dinamis -->
+            <svg class="anim-paper-1 absolute top-16 left-[42%] w-10 h-10 text-white/85 pointer-events-none hidden sm:block" viewBox="0 0 40 40" fill="currentColor">
+                <path d="M4 22 C14 14, 24 12, 36 16 L30 32 C20 26, 12 28, 4 22 Z"/>
+            </svg>
+            <svg class="anim-paper-2 absolute top-24 right-[10%] w-12 h-12 text-white/80 pointer-events-none" viewBox="0 0 40 40" fill="currentColor">
+                <path d="M6 16 C18 8, 28 14, 36 12 L28 30 C18 28, 10 24, 6 16 Z"/>
+            </svg>
+            <svg class="anim-paper-3 absolute bottom-16 right-[32%] w-9 h-9 text-white/75 pointer-events-none hidden md:block" viewBox="0 0 40 40" fill="currentColor">
+                <path d="M5 18 C15 10, 26 16, 35 14 L29 31 C19 27, 11 26, 5 18 Z"/>
+            </svg>
+
+            <!-- Kilatan Kuning Aksen -->
+            <svg class="anim-spark absolute top-28 left-[28%] w-7 h-7 text-amber-300 pointer-events-none hidden sm:block" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z"/>
+            </svg>
+            <svg class="anim-spark absolute bottom-28 left-[3%] w-5 h-5 text-amber-300 pointer-events-none" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z"/>
+            </svg>
+
+            <div class="max-w-[1500px] mx-auto px-4 sm:px-7 lg:px-10 py-14 sm:py-20 lg:py-24 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F2A4A]/60 backdrop-blur-sm border border-emerald-400/50 text-emerald-100 text-xs font-bold shadow">
+                            <i class="fa-solid fa-graduation-cap text-amber-300"></i>
+                            <span id="hero-slogan-badge">Learning Together, Growing Together</span>
+                        </span>
+
+                        <div class="space-y-1">
+                            <h1 id="hero-headline" class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold italic leading-[1.06] tracking-tight drop-shadow-[0_4px_12px_rgba(15,42,74,0.45)]">
+                                Raih Prestasi Akademik<br>
+                                Terbaik Bersama<br>
+                                <span class="text-white">Socia </span><span class="text-emerald-300">Academia</span>
+                            </h1>
+                            <!-- Garis Aksen Kuning Dinamis -->
+                            <svg viewBox="0 0 360 18" class="w-64 sm:w-80 h-auto -mt-1">
+                                <path d="M4 13 Q120 2 354 6" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <p id="hero-subheadline" class="text-sm sm:text-base text-slate-100/95 leading-relaxed max-w-xl font-medium drop-shadow-sm">
+                            Pendampingan belajar interaktif khusus jenjang Calistung, SD, dan SMP. Tersedia Kelas Reguler (maksimal 8 siswa) dan layanan Home Visit (tentor datang ke rumah). Wilayah layanan: Galur, Lendah (Kulon Progo), dan Srandakan (Bantul).
+                        </p>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="#program" class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0F2A4A] font-extrabold text-sm transition shadow-lg shadow-amber-900/20 inline-flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i> Lihat Paket Kelas <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                            </a>
+                            <button onclick="openAuthModal('register')" class="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 border border-emerald-300/40 text-white font-extrabold text-sm transition shadow-lg shadow-emerald-950/30 inline-flex items-center gap-2">
+                                <i class="fa-solid fa-users"></i> Daftar Member <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                            </button>
+                            <button onclick="openWaConsult()" class="px-6 py-3 rounded-full bg-[#0F2A4A]/85 hover:bg-[#0F2A4A] border border-white/30 text-white font-bold text-sm transition shadow-lg inline-flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> Konsultasi WA <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="anim-card-float bg-white/92 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl text-[#0F2A4A]">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                                <div>
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Ringkasan Layanan</p>
+                                    <h3 class="font-heading text-xl font-extrabold text-[#0F2A4A]">Fokus & Terukur</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-bullseye text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <div class="bg-[#0F2A4A] rounded-2xl p-4 text-white shadow-md">
+                                    <i class="fa-solid fa-users text-blue-300 text-base mb-1.5"></i>
+                                    <div id="stat-1-val" class="font-heading text-2xl font-extrabold text-white">1.250+</div>
+                                    <div id="stat-1-label" class="text-[11px] text-slate-300 mt-0.5">Alumni Lulus Favorit</div>
+                                </div>
+                                <div class="bg-[#0F2A4A] rounded-2xl p-4 text-white shadow-md">
+                                    <i class="fa-solid fa-trophy text-amber-300 text-base mb-1.5"></i>
+                                    <div class="font-heading text-2xl font-extrabold text-white">Maks 8</div>
+                                    <div class="text-[11px] text-slate-300 mt-0.5">Siswa per Kelas Kecil</div>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+                                <i class="fa-solid fa-location-dot text-emerald-600 text-lg mt-0.5"></i>
+                                <div class="text-xs text-[#0F2A4A] leading-relaxed">
+                                    <strong class="block mb-0.5">Wilayah Kerja Resmi:</strong>
+                                    <span id="hero-coverage-text" class="font-semibold text-emerald-800">Galur, Lendah, Srandakan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEUNGGULAN -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-ticket"></i></div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-sm">Gratis Pendaftaran</h3>
+                        <p class="text-xs text-slate-600 mt-1">Bebas biaya pendaftaran untuk 10 pendaftar pertama.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-sm">Kelas Kecil (Maks. 8)</h3>
+                        <p class="text-xs text-slate-600 mt-1">Pendampingan lebih fokus dan nyaman untuk siswa.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-house-user"></i></div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-sm">Layanan Home Visit</h3>
+                        <p class="text-xs text-slate-600 mt-1">Tentor datang ke rumah (Calistung, SD & SMP).</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-chart-line"></i></div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-sm">Pantau Progres Online</h3>
+                        <p class="text-xs text-slate-600 mt-1">Member dapat melihat kehadiran & laporan pertemuan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER AJAKAN DAFTAR MEMBER (E-BOOK & MODUL GRATIS) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-900 to-emerald-800 p-6 sm:p-8 lg:p-10 shadow-xl border border-slate-700/50">
+                <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-blue-400/15 blur-2xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 text-amber-300 flex items-center justify-center shrink-0 shadow-inner">
+                            <i class="fa-solid fa-book-open-reader text-2xl"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[11px] font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-gift"></i> Bonus Eksklusif Member
+                            </span>
+                            <h3 class="font-heading text-lg sm:text-xl lg:text-2xl font-extrabold text-white leading-snug">
+                                Segera daftar jadi member untuk mendapatkan modul/e-book menarik!
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-200">
+                                Akses instan & gratis untuk jenjang Calistung, SD, dan SMP lengkap dengan ilustrasi dan kuis mini interaktif.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="openAuthModal('register')" class="shrink-0 w-full md:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Daftar Member Gratis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAM & PAKET KELAS -->
+        <section id="program" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Program Bimbingan</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pilihan Paket Kelas</h2>
+                    <p class="text-sm text-slate-600 mt-1">Tamu hanya dapat melihat informasi. Silakan daftar/masuk sebagai <strong>Member</strong> untuk memesan.</p>
+                </div>
+                <div class="relative w-full md:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input id="program-search" type="text" oninput="renderProgramsGrid()" placeholder="Cari paket kelas..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:border-blue-600">
+                </div>
+            </div>
+            <div id="program-filters" class="flex flex-wrap gap-2 mb-8"></div>
+            <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- TESTIMONI MEMBER -->
+        <section id="testimoni" class="relative overflow-hidden bg-[#f5f8fc] border-y border-slate-200 py-16 sm:py-20">
+            <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full bg-emerald-200/30 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-blue-200/30 blur-3xl pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-[11px] uppercase tracking-wider"><i class="fa-solid fa-heart"></i> Cerita dari Keluarga Socia</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Apa Kata Member Kami?</h2>
+                    <p class="text-sm sm:text-base text-slate-600 mt-2">Ruang untuk berbagi pengalaman belajar, semangat, dan perkembangan bersama Socia Academia.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+                    <article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+                        <div class="flex items-center justify-between mb-4"><div class="flex gap-1 text-amber-400 text-sm" aria-label="5 dari 5 bintang"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right text-3xl text-emerald-100"></i></div>
+                        <p class="text-slate-700 text-sm leading-relaxed">“Anak jadi punya waktu belajar yang lebih terarah. Penjelasan materi dibuat bertahap sehingga lebih mudah diikuti.”</p>
+                        <div class="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100"><div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-user"></i></div><div><div class="font-extrabold text-sm text-slate-900">Orang Tua Member</div><div class="text-xs text-slate-500">Program SD · Contoh tampilan</div></div></div>
+                    </article>
+                    <article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300 md:-translate-y-3">
+                        <div class="flex items-center justify-between mb-4"><div class="flex gap-1 text-amber-400 text-sm" aria-label="5 dari 5 bintang"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right text-3xl text-emerald-100"></i></div>
+                        <p class="text-slate-700 text-sm leading-relaxed">“Suasana belajar kelompok kecil terasa lebih nyaman. Anak punya kesempatan untuk bertanya dan berlatih.”</p>
+                        <div class="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100"><div class="w-11 h-11 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-user-graduate"></i></div><div><div class="font-extrabold text-sm text-slate-900">Member Socia</div><div class="text-xs text-slate-500">Kelas Reguler · Contoh tampilan</div></div></div>
+                    </article>
+                    <article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+                        <div class="flex items-center justify-between mb-4"><div class="flex gap-1 text-amber-400 text-sm" aria-label="5 dari 5 bintang"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right text-3xl text-emerald-100"></i></div>
+                        <p class="text-slate-700 text-sm leading-relaxed">“Layanan home visit membantu karena jadwal belajar bisa disesuaikan. Komunikasi dengan admin juga terasa praktis.”</p>
+                        <div class="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100"><div class="w-11 h-11 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-house-user"></i></div><div><div class="font-extrabold text-sm text-slate-900">Orang Tua Member</div><div class="text-xs text-slate-500">Home Visit · Contoh tampilan</div></div></div>
+                    </article>
+                </div>
+                <p class="text-center text-[11px] text-slate-500 mt-7">Catatan: teks di atas merupakan contoh desain. Ganti dengan ulasan asli member setelah mendapat persetujuan mereka.</p>
+                <div class="text-center mt-7"><button onclick="openAuthModal('register')" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg shadow-emerald-900/15 transition"><i class="fa-solid fa-user-plus"></i> Gabung Jadi Member</button></div>
+            </div>
+        </section>
+
+        <!-- JADWAL BELAJAR -->
+        <section id="jadwal" class="bg-white border-y border-slate-200 py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Jadwal Terkini</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Jadwal Belajar Mingguan</h2>
+                    </div>
+                    <select id="schedule-filter-level" onchange="renderSchedulesSection()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800">
+                        <option value="Semua">Semua Jenjang</option>
+                        <option value="Calistung">Calistung</option>
+                        <option value="SD">SD</option>
+                        <option value="SMP">SMP</option>
+                    </select>
+                </div>
+                <div class="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                <th class="py-4 px-5">Hari & Jam</th>
+                                <th class="py-4 px-5">Jenjang</th>
+                                <th class="py-4 px-5">Mata Pelajaran</th>
+                                <th class="py-4 px-5">Tentor & Ruang</th>
+                                <th class="py-4 px-5 text-right">Kuota</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedules-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="schedules-mobile" class="grid grid-cols-1 gap-3 md:hidden"></div>
+            </div>
+        </section>
+
+        <!-- PROMO -->
+        <section id="promo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Penawaran Spesial</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Promo & Voucher Belajar</h2>
+            </div>
+            <div id="promos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- LOKASI & KONTAK -->
+        <section id="lokasi" class="bg-slate-100 border-t border-slate-200 py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Hubungi Kami</span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Lokasi & Kontak Resmi</h2>
+                        </div>
+                        <div class="space-y-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500 uppercase">Alamat Lengkap</div>
+                                    <div id="contact-address" class="text-sm font-semibold text-slate-900 mt-0.5 leading-relaxed"></div>
+                                    <a href="https://maps.app.goo.gl/syzXdj7MXjd4GrWM8" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:underline mt-1">
+                                        <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 pt-4 border-t border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-xl"></i></div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500 uppercase">WhatsApp Admin</div>
+                                    <div id="contact-wa-display" class="text-sm font-bold text-slate-900 mt-0.5"></div>
+                                    <button type="button" onclick="openWaConsult()" class="text-xs font-bold text-emerald-600 hover:underline mt-1">Hubungi / Konsultasi Sekarang</button>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 pt-4 border-t border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0"><i class="fa-brands fa-instagram text-xl"></i></div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500 uppercase">Instagram Resmi</div>
+                                    <a id="contact-ig-link" href="https://instagram.com/socia.academy" target="_blank" class="text-sm font-bold text-slate-900 hover:text-pink-600 mt-0.5 inline-flex items-center gap-1.5">
+                                        <span id="contact-ig-display">@socia.academy</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 pt-4 border-t border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500 uppercase">Jam Operasional</div>
+                                    <div id="contact-hours" class="text-sm font-semibold text-slate-900 mt-0.5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <div class="bg-white p-2 rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                            <iframe class="w-full h-72 sm:h-96 rounded-2xl border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=RT.46%2FRW.23%2C+Sawahan%2C+Banaran%2C+Galur%2C+Kulon+Progo%2C+Daerah+Istimewa+Yogyakarta+55661&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-slate-900 text-slate-300 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <div id="footer-brand-name" class="font-heading font-extrabold text-lg text-white">SOCIA ACADEMIA</div>
+                    <div id="footer-brand-tagline" class="text-xs text-blue-400 mt-0.5 font-semibold">Learning Together, Growing Together</div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+                    <button onclick="openTutorAuthModal()" class="text-emerald-400 hover:text-white underline decoration-dotted">Portal Tentor</button>
+                    <button onclick="openAdminAuthModal()" class="text-amber-400 hover:text-white underline decoration-dotted">Portal Admin</button>
+                    <span>&copy; <span id="current-year">2026</span> SOCIA ACADEMIA</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         PORTAL MEMBER VIEW
+    =========================================== -->
+    <section id="member-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="font-heading text-2xl font-extrabold text-slate-900">Portal Member</h2>
+                <p id="member-welcome-text" class="text-sm text-slate-500"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="showView('public')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">Beranda</button>
+                <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold">Keluar</button>
+            </div>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-6">
+            <button onclick="switchMemberTab('orders')" data-mtab="orders" class="mtab-btn px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap">Pesanan & Progres Les</button>
+            <button onclick="switchMemberTab('modules')" data-mtab="modules" class="mtab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Modul & Ebook Gratis</button>
+            <button onclick="switchMemberTab('profile')" data-mtab="profile" class="mtab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Edit Akun</button>
+        </div>
+        <div id="mtab-orders" class="mtab-panel bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="font-heading font-bold text-lg text-slate-900">Riwayat Pesanan & Progres Kehadiran</h3>
+            <p class="text-xs text-slate-500">Progres kehadiran & catatan pertemuan akan muncul otomatis setelah pembayaran berstatus <strong>Lunas</strong>.</p>
+            <div id="member-orders-list" class="space-y-4"></div>
+        </div>
+        <div id="mtab-modules" class="mtab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Ebook & Modul Pembelajaran Gratis</h3>
+                    <p id="member-module-subtitle" class="text-xs text-slate-500">Menampilkan modul belajar sesuai jenjang kelas Anda.</p>
+                </div>
+                <span id="member-module-level-badge" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold">Jenjang: SD</span>
+            </div>
+            <div id="member-modules-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+        <div id="mtab-profile" class="mtab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-xl">
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Edit Profil, Kelas, Username & Password</h3>
+            <form onsubmit="saveMemberProfile(event)" class="space-y-3.5">
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input id="mem-edit-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenjang Kelas Pendidikan (ubah jika naik kelas)</label>
+                    <select id="mem-edit-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="Calistung">Calistung (Baca Tulis Hitung)</option>
+                        <option value="Kelas 1 SD">Kelas 1 SD</option>
+                        <option value="Kelas 2 SD">Kelas 2 SD</option>
+                        <option value="Kelas 3 SD">Kelas 3 SD</option>
+                        <option value="Kelas 4 SD">Kelas 4 SD</option>
+                        <option value="Kelas 5 SD">Kelas 5 SD</option>
+                        <option value="Kelas 6 SD">Kelas 6 SD</option>
+                        <option value="Kelas 7 SMP">Kelas 7 SMP</option>
+                        <option value="Kelas 8 SMP">Kelas 8 SMP</option>
+                        <option value="Kelas 9 SMP">Kelas 9 SMP</option>
+                    </select>
+                </div>
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">No. Telepon / WA</label><input id="mem-edit-wa" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap</label><input id="mem-edit-address" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Username</label><input id="mem-edit-username" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru (kosongkan jika tetap)</label><input id="mem-edit-password" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Simpan Perubahan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PORTAL TENTOR VIEW
+    =========================================== -->
+    <section id="tutor-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="font-heading text-2xl font-extrabold text-slate-900">Portal Tentor</h2>
+                <p id="tutor-welcome-text" class="text-sm text-slate-500"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="showView('public')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">Lihat Web</button>
+                <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold">Keluar</button>
+            </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                <div class="text-xs font-semibold text-slate-500">Total Murid Bimbingan</div>
+                <div id="tutor-stat-students" class="font-heading text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                <div class="text-xs font-semibold text-slate-500">Total Murid Bimbingan</div>
+                <div id="tutor-stat-students" class="font-heading text-2xl font-extrabold text-slate-900 mt-1">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-emerald-200 bg-emerald-50/40">
+                <div class="text-xs font-semibold text-emerald-700">Total Jatah Fee Diterima (Lunas)</div>
+                <div id="tutor-stat-fee" class="font-heading text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 mb-6">
+            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="font-heading font-bold text-base text-slate-900">Jadwal Mengajar Saya</h3>
+                <div id="tutor-schedules-list" class="space-y-2.5"></div>
+            </div>
+            <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="font-heading font-bold text-base text-slate-900">Daftar Murid & Checklist Pertemuan</h3>
+                <div id="tutor-students-list" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h3 class="font-heading font-bold text-base text-slate-900">Riwayat Pembayaran Fee</h3>
+                    <p class="text-xs text-slate-500">Daftar pencairan / jatah fee Anda dari setiap siswa bimbingan.</p>
+                </div>
+            </div>
+            <table class="w-full text-left text-xs sm:text-sm min-w-[600px]">
+                <thead>
+                    <tr class="border-b border-slate-200 text-slate-500">
+                        <th class="py-2.5 pr-3">ID & Tanggal</th>
+                        <th class="py-2.5 pr-3">Siswa & Paket</th>
+                        <th class="py-2.5 pr-3">Pertemuan</th>
+                        <th class="py-2.5 pr-3">Jatah Fee</th>
+                        <th class="py-2.5 text-right">Status Pembayaran</th>
+                    </tr>
+                </thead>
+                <tbody id="tutor-fee-history-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         DASHBOARD ADMIN CMS VIEW
+    =========================================== -->
+    <section id="admin-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="font-heading text-2xl font-extrabold text-slate-900">Dashboard Admin CMS</h2>
+                <p class="text-sm text-slate-500">Kelola kelas, promo, jadwal, wilayah kerja, tentor, member, pembayaran & bagi hasil fee.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="resetAllData()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold">Reset Awal</button>
+                <button onclick="showView('public')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Lihat Web</button>
+                <button onclick="logoutUser()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold">Keluar</button>
+            </div>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-6">
+            <button onclick="switchAdminTab('orders')" data-atab="orders" class="atab-btn px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap">Pembayaran & Fee</button>
+            <button onclick="switchAdminTab('tutors')" data-atab="tutors" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Kelola Tentor</button>
+            <button onclick="switchAdminTab('members')" data-atab="members" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Member</button>
+            <button onclick="switchAdminTab('modules')" data-atab="modules" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Modul / Ebook</button>
+            <button onclick="switchAdminTab('programs')" data-atab="programs" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Kelas</button>
+            <button onclick="switchAdminTab('schedules')" data-atab="schedules" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Jadwal</button>
+            <button onclick="switchAdminTab('promos')" data-atab="promos" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Promo</button>
+            <button onclick="switchAdminTab('settings')" data-atab="settings" class="atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap">Wilayah & Fee %</button>
+        </div>
+
+        <!-- TAB: ORDERS & PEMBAGIAN FEE -->
+        <div id="atab-orders" class="atab-panel space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-[11px] font-semibold text-slate-500">Pendapatan Lunas</div><div id="adm-stat-rev" class="font-heading text-lg font-extrabold text-slate-900 mt-1">Rp 0</div></div>
+                <div class="bg-blue-50 p-4 rounded-2xl border border-blue-200"><div class="text-[11px] font-semibold text-blue-700">Fee Tentor (<span id="lbl-pct-tutor">70</span>%)</div><div id="adm-stat-fee-tutor" class="font-heading text-lg font-extrabold text-blue-800 mt-1">Rp 0</div></div>
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-[11px] font-semibold text-slate-600">Akun (<span id="lbl-pct-acc">5</span>%)</div><div id="adm-stat-fee-acc" class="font-heading text-lg font-extrabold text-slate-800 mt-1">Rp 0</div></div>
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200"><div class="text-[11px] font-semibold text-amber-700">Iklan (<span id="lbl-pct-ads">5</span>%)</div><div id="adm-stat-fee-ads" class="font-heading text-lg font-extrabold text-amber-800 mt-1">Rp 0</div></div>
+                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200"><div class="text-[11px] font-semibold text-emerald-700">Pengembangan (<span id="lbl-pct-dev">20</span>%)</div><div id="adm-stat-fee-dev" class="font-heading text-lg font-extrabold text-emerald-800 mt-1">Rp 0</div></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+                <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Daftar Pesanan, Assign Tentor & Status Pembayaran</h3>
+                <table class="w-full text-left text-xs sm:text-sm min-w-[820px]">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500">
+                            <th class="py-2 pr-3">ID & Tgl</th>
+                            <th class="py-2 pr-3">Siswa / Member</th>
+                            <th class="py-2 pr-3">Paket & Progres</th>
+                            <th class="py-2 pr-3">Harga Setelah Promo</th>
+                            <th class="py-2 pr-3">Tentor</th>
+                            <th class="py-2 pr-3">Status</th>
+                            <th class="py-2 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adm-orders-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: TENTOR CRUD -->
+        <div id="atab-tutors" class="atab-panel hidden space-y-6">
+            <form onsubmit="addAdminTutor(event)" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-heading font-bold text-base text-slate-900">Buat Akun Tentor Baru (Hanya Admin)</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <input id="tut-name" type="text" required placeholder="Nama Tentor (mis: Kak Rina)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="tut-subject" type="text" required placeholder="Bidang (mis: SD / Calistung)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="tut-user" type="text" required placeholder="Username Tentor" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="tut-pass" type="text" required placeholder="Password Tentor" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Buat Akun Tentor</button>
+            </form>
+            <div id="adm-tutors-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB: MEMBERS -->
+        <div id="atab-members" class="atab-panel hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Daftar Member Terdaftar (Riset Wilayah)</h3>
+            <p class="text-xs text-slate-500 mb-4">Member dari luar wilayah kerja tetap dapat mendaftar dan mengakses modul gratis, serta datanya tampil di sini untuk riset ekspansi area.</p>
+            <table class="w-full text-left text-xs sm:text-sm min-w-[600px]">
+                <thead>
+                    <tr class="border-b border-slate-200 text-slate-500">
+                        <th class="py-2 pr-3">Nama & Telepon</th>
+                        <th class="py-2 pr-3">Username</th>
+                        <th class="py-2 pr-3">Jenjang Kelas</th>
+                        <th class="py-2 pr-3">Wilayah</th>
+                        <th class="py-2 pr-3">Alamat Lengkap</th>
+                        <th class="py-2 text-right">Hapus</th>
+                    </tr>
+                </thead>
+                <tbody id="adm-members-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+        </div>
+
+        <!-- TAB: MODUL / EBOOK CRUD -->
+        <div id="atab-modules" class="atab-panel hidden space-y-6">
+            <form onsubmit="saveAdminModule(event)" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 id="adm-mod-form-title" class="font-heading font-bold text-base text-slate-900">Tambah Modul / Ebook Gratis</h3>
+                    <button type="button" id="adm-mod-cancel-btn" onclick="resetModuleForm()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">Batal Edit</button>
+                </div>
+                <input type="hidden" id="mod-edit-id" value="">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <input id="mod-title" type="text" required placeholder="Judul Modul / Ebook" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <select id="mod-level" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="Calistung">Calistung</option>
+                        <option value="SD">SD</option>
+                        <option value="SMP">SMP</option>
+                    </select>
+                    <input id="mod-link" type="url" placeholder="Link Download / PDF (opsional)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <input id="mod-desc" type="text" required placeholder="Deskripsi singkat isi modul" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <button type="submit" id="adm-mod-submit-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Simpan Modul</button>
+            </form>
+            <div id="adm-modules-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB: PROGRAMS -->
+        <div id="atab-programs" class="atab-panel hidden space-y-6">
+            <form onsubmit="addAdminProgram(event)" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-heading font-bold text-base text-slate-900">Tambah Program Kelas Baru</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <input id="prog-name" type="text" required placeholder="Nama Paket Kelas" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <select id="prog-level" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"><option value="Calistung">Calistung</option><option value="SD">SD</option><option value="SMP">SMP</option><option value="Calistung, SD & SMP">Calistung, SD & SMP</option></select>
+                    <input id="prog-price" type="number" required placeholder="Harga Normal (Rp)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="prog-promo" type="number" required placeholder="Harga Promo (Rp)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <input id="prog-desc" type="text" required placeholder="Deskripsi singkat paket" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Tambah Program</button>
+            </form>
+            <div id="adm-programs-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB: SCHEDULES -->
+        <div id="atab-schedules" class="atab-panel hidden space-y-6">
+            <form onsubmit="addAdminSchedule(event)" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-heading font-bold text-base text-slate-900">Tambah & Bagi Jadwal Tentor</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <input id="sched-days" type="text" required placeholder="Hari (mis: Senin & Rabu)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="sched-time" type="text" required placeholder="Jam (mis: 15.30 - 17.00 WIB)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <select id="sched-level" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"><option value="Calistung">Calistung</option><option value="SD">SD</option><option value="SMP">SMP</option></select>
+                    <input id="sched-subject" type="text" required placeholder="Mata Pelajaran" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <select id="sched-tutor-id" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                    <input id="sched-quota" type="text" required placeholder="Status Kuota" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Tambah Jadwal</button>
+            </form>
+            <div id="adm-schedules-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB: PROMOS -->
+        <div id="atab-promos" class="atab-panel hidden space-y-6">
+            <form onsubmit="addAdminPromo(event)" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-heading font-bold text-base text-slate-900">Tambah Kode Promo</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <input id="promo-code" type="text" required placeholder="Kode Promo" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase">
+                    <input id="promo-title" type="text" required placeholder="Judul Promo" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="promo-amount" type="number" required placeholder="Potongan (Rp)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="promo-desc" type="text" required placeholder="Keterangan" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Tambah Promo</button>
+            </form>
+            <div id="adm-promos-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- TAB: SETTINGS (WILAYAH KERJA & PERSENTASE FEE) -->
+        <div id="atab-settings" class="atab-panel hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-3xl">
+            <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Pengaturan Wilayah Kerja, Persentase Fee & Akun</h3>
+            <form onsubmit="saveAdminSettings(event)" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Bimbel</label><input id="set-brand" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tagline</label><input id="set-tagline" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Admin (628...)</label><input id="set-wa" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Instagram (tanpa @)</label><input id="set-ig" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Wilayah Kerja (pisahkan dengan koma)</label>
+                    <input id="set-areas" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Galur, Lendah, Srandakan">
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                    <div class="text-xs font-bold text-slate-700 mb-2">Persentase Pembagian Fee (Total 100% dari harga setelah promo)</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div><label class="block text-[11px] font-semibold text-blue-700 mb-1">Tentor (%)</label><input id="set-pct-tutor" type="number" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Akun (%)</label><input id="set-pct-acc" type="number" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-[11px] font-semibold text-amber-700 mb-1">Iklan (%)</label><input id="set-pct-ads" type="number" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-[11px] font-semibold text-emerald-700 mb-1">Pengembangan (%)</label><input id="set-pct-dev" type="number" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Username Admin</label><input id="set-admin-user" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Password Admin Baru</label><input id="set-admin-pass" type="password" placeholder="Kosongkan jika tetap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Simpan Pengaturan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MODAL KERANJANG (KHUSUS MEMBER) -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <h3 class="font-heading font-bold text-lg text-slate-900">Keranjang & Pendaftaran</h3>
+                <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                <div id="cart-items-container" class="space-y-2.5"></div>
+                <div class="flex gap-2">
+                    <input id="cart-promo-input" type="text" placeholder="Kode promo (opsional)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm uppercase">
+                    <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Terapkan</button>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-2xl space-y-1.5 text-sm">
+                    <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="cart-subtotal">Rp 0</span></div>
+                    <div class="flex justify-between text-emerald-600"><span>Diskon Promo</span><span id="cart-discount">- Rp 0</span></div>
+                    <div class="flex justify-between font-bold text-slate-900 text-base pt-2 border-t border-slate-200"><span>Total Setelah Promo</span><span id="cart-total">Rp 0</span></div>
+                </div>
+                <form onsubmit="submitRegistrationToWhatsApp(event)" class="space-y-3 pt-2 border-t border-slate-100">
+                    <input id="reg-name" type="text" required placeholder="Nama Lengkap Siswa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <select id="reg-grade" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="Calistung">Calistung (Baca Tulis Hitung)</option>
+                        <option value="Kelas 1 SD">Kelas 1 SD</option>
+                        <option value="Kelas 2 SD">Kelas 2 SD</option>
+                        <option value="Kelas 3 SD">Kelas 3 SD</option>
+                        <option value="Kelas 4 SD">Kelas 4 SD</option>
+                        <option value="Kelas 5 SD">Kelas 5 SD</option>
+                        <option value="Kelas 6 SD">Kelas 6 SD</option>
+                        <option value="Kelas 7 SMP">Kelas 7 SMP</option>
+                        <option value="Kelas 8 SMP">Kelas 8 SMP</option>
+                        <option value="Kelas 9 SMP">Kelas 9 SMP</option>
+                    </select>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Pesan & Kirim ke WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AUTH MEMBER -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <h3 id="auth-modal-title" class="font-heading font-bold text-lg text-slate-900">Portal Member</h3>
+                <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex gap-1 p-1 bg-slate-100 rounded-xl">
+                    <button id="auth-tab-login" type="button" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-lg bg-white shadow-sm text-xs font-bold text-slate-900">Masuk Member</button>
+                    <button id="auth-tab-register" type="button" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-500">Daftar Member</button>
+                </div>
+                <form id="login-form" onsubmit="handleMemberLogin(event)" class="space-y-3.5">
+                    <input id="login-username" type="text" required placeholder="Username Member" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="login-password" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">Masuk sebagai Member</button>
+                    <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl">Demo Member: user <code>budi</code> / pass <code>123</code></div>
+                </form>
+                <form id="register-form" onsubmit="handleMemberRegister(event)" class="hidden space-y-3">
+                    <input id="reg-acc-name" type="text" required placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="reg-acc-wa" type="tel" required placeholder="Nomor Telepon / WA (08...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <select id="reg-acc-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="">-- Pilih Jenjang Kelas --</option>
+                        <option value="Calistung">Calistung (Baca Tulis Hitung)</option>
+                        <option value="Kelas 1 SD">Kelas 1 SD</option>
+                        <option value="Kelas 2 SD">Kelas 2 SD</option>
+                        <option value="Kelas 3 SD">Kelas 3 SD</option>
+                        <option value="Kelas 4 SD">Kelas 4 SD</option>
+                        <option value="Kelas 5 SD">Kelas 5 SD</option>
+                        <option value="Kelas 6 SD">Kelas 6 SD</option>
+                        <option value="Kelas 7 SMP">Kelas 7 SMP</option>
+                        <option value="Kelas 8 SMP">Kelas 8 SMP</option>
+                        <option value="Kelas 9 SMP">Kelas 9 SMP</option>
+                    </select>
+                    <select id="reg-acc-district" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="">-- Pilih Kecamatan --</option>
+                        <option value="Galur">Kec. Galur (Kulon Progo)</option>
+                        <option value="Lendah">Kec. Lendah (Kulon Progo)</option>
+                        <option value="Srandakan">Kec. Srandakan (Bantul)</option>
+                        <option value="Luar Wilayah">Lainnya (Di Luar Wilayah Kerja)</option>
+                    </select>
+                    <input id="reg-acc-address" type="text" required placeholder="Alamat Lengkap (Dusun, RT/RW, Desa)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="reg-acc-user" type="text" required placeholder="Buat Username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="reg-acc-pass" type="password" required placeholder="Buat Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Daftar Member Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AUTH TENTOR -->
+    <div id="tutor-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 bg-emerald-700 text-white">
+                <h3 class="font-heading font-bold text-lg">Portal Login Tentor</h3>
+                <button onclick="closeTutorAuthModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleTutorLogin(event)" class="p-6 space-y-3.5">
+                <input id="tutor-login-user" type="text" required placeholder="Username Tentor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <input id="tutor-login-pass" type="password" required placeholder="Password Tentor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Masuk ke Portal Tentor</button>
+                <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl">Demo Tentor: user <code>rina</code> / pass <code>tentor123</code> (Akun hanya dibuat oleh Admin)</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL AUTH ADMIN -->
+    <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+                <h3 class="font-heading font-bold text-lg">Portal Login Admin</h3>
+                <button onclick="closeAdminAuthModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-3.5">
+                <input id="admin-login-username" type="text" required placeholder="Username Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <input id="admin-login-password" type="password" required placeholder="Password Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Masuk Dashboard Admin</button>
+                <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl">Demo Admin: user <code>admin</code> / pass <code>mitra2026</code></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+    <!-- MODAL PEMBACA EBOOK / MODUL GRATIS -->
+    <div id="module-reader-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shrink-0">
+                <div class="min-w-0 pr-3">
+                    <span id="reader-mod-level" class="inline-block px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 text-[10px] font-bold uppercase tracking-wider mb-1">SD</span>
+                    <h3 id="reader-mod-title" class="font-heading font-bold text-base sm:text-lg truncate">Judul Modul</h3>
+                </div>
+                <button onclick="closeModuleReader()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="reader-mod-content" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed flex-1"></div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <span class="text-[11px] font-semibold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Akses Instan Member</span>
+                <div class="flex gap-2">
+                    <button onclick="closeModuleReader()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
+                    <button onclick="printModuleReader()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KUITANSI ELEKTRONIK -->
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+                <h3 class="font-heading font-bold text-base">Kuitansi Elektronik Pembayaran</h3>
+                <button onclick="closeReceiptModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="receipt-content" class="p-6 space-y-4 text-sm text-slate-800"></div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex gap-2 justify-end">
+                <button onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
+                <button onclick="printReceipt()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 flex items-center justify-around pt-2 safe-bottom">
+        <a href="#beranda" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-bold text-slate-700"><i class="fa-solid fa-house text-base"></i><span>Beranda</span></a>
+        <a href="#program" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-bold text-slate-700"><i class="fa-solid fa-book-open text-base"></i><span>Kelas</span></a>
+        <a href="#jadwal" onclick="showView('public')" class="flex flex-col items-center gap-1 text-[10px] font-bold text-slate-700"><i class="fa-solid fa-calendar-days text-base"></i><span>Jadwal</span></a>
+        <button onclick="openCartModal()" class="flex flex-col items-center gap-1 text-[10px] font-bold text-slate-700"><i class="fa-solid fa-cart-shopping text-base"></i><span>Keranjang</span></button>
+    </nav>
+
+    <script>
+        const STORAGE_KEY = 'socia_academia_4roles_v1';
+        const DEFAULT_DATA = {
+            brand: {
+                name: 'SOCIA ACADEMIA',
+                tagline: 'Learning Together, Growing Together',
+                waNumber: '628818533628',
+                waDisplay: '0881-8533-628',
+                instagram: 'socia.academy',
+                address: 'RT.46/RW.23, Sawahan, Banaran, Kec. Galur, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta 55661',
+                hours: 'Senin - Sabtu, 08.00 - 19.00 WIB',
+                coverageAreas: ['Galur', 'Lendah', 'Srandakan'],
+                feeSplit: { tutor: 70, account: 5, ads: 5, dev: 20 }
+            },
+            admin: { username: 'admin', password: 'mitra2026' },
+            tutors: [
+                { id: 'tut-1', name: 'Kak Rina', subject: 'SD & Calistung', username: 'rina', password: '123' },
+                { id: 'tut-2', name: 'Kak Dimas', subject: 'SMP (Matematika & IPA)', username: 'dimas', password: '123' }
+            ],
+            members: [
+                { id: 'mem-1', name: 'Budi Santoso', wa: '081299887766', level: 'Kelas 4 SD', district: 'Galur', address: 'Sawahan, Banaran, Galur', username: 'budi', password: '123' }
+            ],
+            programs: [
+                { id: 'prog-1', name: 'Paket Calistung (Baca Tulis Hitung)', level: 'Calistung', price: 300000, promoPrice: 250000, unit: '/ bulan (12x pertemuan)', badge: 'Favorit', desc: 'Melatih kelancaran membaca, menulis rapi, dan berhitung dasar.' },
+                { id: 'prog-2', name: 'Paket Reguler SD (Kelas 1 - 6)', level: 'SD', price: 350000, promoPrice: 295000, unit: '/ bulan (12x pertemuan)', badge: 'Favorit SD', desc: 'Pendampingan Matematika, IPAS, B. Indonesia, dan B. Inggris (Maks. 8 siswa).' },
+                { id: 'prog-3', name: 'Paket Reguler SMP (Kelas 7 - 9)', level: 'SMP', price: 450000, promoPrice: 380000, unit: '/ bulan (12x pertemuan)', badge: 'Terlaris', desc: 'Pemantapan konsep Matematika, IPA, dan B. Inggris (Maks. 8 siswa).' },
+                { id: 'prog-4', name: 'Layanan Home Visit (Privat ke Rumah)', level: 'Calistung, SD & SMP', price: 600000, promoPrice: 520000, unit: '/ bulan (8x pertemuan)', badge: 'Home Visit', desc: 'Tentor datang langsung ke rumah siswa (Calistung, SD & SMP).' }
+            ],
+            schedules: [
+                { id: 'sch-1', days: 'Senin & Rabu', time: '15.30 - 17.00 WIB', level: 'SD', subject: 'Matematika & IPAS', tutorId: 'tut-1', quota: 'Tersisa 3 Kursi' },
+                { id: 'sch-2', days: 'Selasa & Kamis', time: '16.00 - 17.30 WIB', level: 'SMP', subject: 'Matematika & IPA', tutorId: 'tut-2', quota: 'Tersisa 2 Kursi' }
+            ],
+            promos: [
+                { id: 'prm-1', code: 'SOCIAHEMAT', title: 'Potongan Member Baru', amount: 50000, desc: 'Berlaku untuk pendaftaran pertama semua jenjang.' }
+            ],
+            modules: [
+                {
+                    id: 'mod-1',
+                    title: 'Modul Calistung Ceria: Huruf & Suku Kata',
+                    level: 'Calistung',
+                    desc: 'Latihan membaca suku kata dasar, menebalkan huruf, dan menulis rapi untuk anak usia dini.',
+                    link: '',
+                    content: `
+                        <div style="background:#fef3c7;border:1.5px solid #fcd34d;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:8px;">Ilustrasi Kartu Huruf Vokal</div>
+                            <svg viewBox="0 0 360 72" style="width:100%;max-width:340px;height:auto;">
+                                <rect x="6" y="8" width="60" height="56" rx="12" fill="#ef4444"/><text x="36" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">A</text>
+                                <rect x="78" y="8" width="60" height="56" rx="12" fill="#f59e0b"/><text x="108" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">I</text>
+                                <rect x="150" y="8" width="60" height="56" rx="12" fill="#10b981"/><text x="180" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">U</text>
+                                <rect x="222" y="8" width="60" height="56" rx="12" fill="#3b82f6"/><text x="252" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">E</text>
+                                <rect x="294" y="8" width="60" height="56" rx="12" fill="#8b5cf6"/><text x="324" y="45" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Arial">O</text>
+                            </svg>
+                        </div>
+                        <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:12px 14px;border-radius:10px;margin-bottom:12px;">
+                            <h4 style="margin:0 0 6px;color:#1d4ed8;">1. Suku Kata Dasar</h4>
+                            <p style="margin:0;"><strong>ba - bi - bu - be - bo</strong><br><strong>ca - ci - cu - ce - co</strong><br><strong>da - di - du - de - do</strong><br><strong>ma - mi - mu - me - mo</strong></p>
+                        </div>
+                        <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:12px 14px;border-radius:10px;margin-bottom:12px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">2. Latihan Membaca Kata Sederhana</h4>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">ba + ju = <strong>baju</strong></div>
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">bu + ku = <strong>buku</strong></div>
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">bo + la = <strong>bola</strong></div>
+                                <div style="background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #d1fae5;">ma + ma = <strong>mama</strong></div>
+                            </div>
+                        </div>
+                        <p style="font-size:13px;"><strong>3. Latihan Menulis:</strong> Minta ananda menuliskan 4 kata di atas dengan rapi di buku tulis garis besar sebanyak 2 kali.</p>`,
+                    quiz: {
+                        q: 'Gabungan suku kata "bu" + "ku" dibaca menjadi...',
+                        options: ['baju', 'buku', 'bola'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-2',
+                    title: 'Modul Berhitung Dasar 1–20',
+                    level: 'Calistung',
+                    desc: 'Pengenalan angka, penjumlahan, dan pengurangan sederhana dengan ilustrasi mudah dipahami.',
+                    link: '',
+                    content: `
+                        <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:6px;">Ilustrasi Garis Bilangan 0 – 10</div>
+                            <svg viewBox="0 0 380 65" style="width:100%;max-width:360px;height:auto;">
+                                <line x1="20" y1="32" x2="360" y2="32" stroke="#059669" stroke-width="3"/>
+                                <polygon points="360,26 372,32 360,38" fill="#059669"/>
+                                <circle cx="30" cy="32" r="5" fill="#047857"/><text x="30" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">0</text>
+                                <circle cx="62" cy="32" r="5" fill="#047857"/><text x="62" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1</text>
+                                <circle cx="94" cy="32" r="5" fill="#047857"/><text x="94" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">2</text>
+                                <circle cx="126" cy="32" r="5" fill="#047857"/><text x="126" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">3</text>
+                                <circle cx="158" cy="32" r="5" fill="#047857"/><text x="158" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">4</text>
+                                <circle cx="190" cy="32" r="5" fill="#2563eb"/><text x="190" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">5</text>
+                                <circle cx="222" cy="32" r="5" fill="#047857"/><text x="222" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">6</text>
+                                <circle cx="254" cy="32" r="5" fill="#047857"/><text x="254" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">7</text>
+                                <circle cx="286" cy="32" r="5" fill="#047857"/><text x="286" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">8</text>
+                                <circle cx="318" cy="32" r="5" fill="#047857"/><text x="318" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">9</text>
+                                <circle cx="350" cy="32" r="5" fill="#047857"/><text x="350" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">10</text>
+                                <path d="M94 26 Q126 6 158 26" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="126" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">+2 langkah</text>
+                            </svg>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div style="background:#eff6ff;padding:12px;border-radius:10px;border:1px solid #bfdbfe;">
+                                <h4 style="margin:0 0 6px;color:#1d4ed8;">Penjumlahan</h4>
+                                <ul style="margin:0;padding-left:18px;font-size:13px;"><li>2 + 3 = ___</li><li>4 + 2 = ___</li><li>5 + 5 = ___</li><li>7 + 4 = ___</li></ul>
+                            </div>
+                            <div style="background:#fff7ed;padding:12px;border-radius:10px;border:1px solid #fed7aa;">
+                                <h4 style="margin:0 0 6px;color:#c2410c;">Pengurangan</h4>
+                                <ul style="margin:0;padding-left:18px;font-size:13px;"><li>6 - 2 = ___</li><li>8 - 3 = ___</li><li>10 - 4 = ___</li><li>12 - 5 = ___</li></ul>
+                            </div>
+                        </div>`,
+                    quiz: {
+                        q: 'Berapakah hasil dari 5 + 4 ?',
+                        options: ['8', '9', '10'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-3',
+                    title: 'Ringkasan Matematika SD: Pecahan & Bangun Datar',
+                    level: 'SD',
+                    desc: 'Materi inti pecahan, keliling, luas bangun datar, serta latihan soal pilihan ganda kelas 4–6 SD.',
+                    link: '',
+                    content: `
+                        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:8px;">Ilustrasi Pecahan & Bangun Datar</div>
+                            <svg viewBox="0 0 380 100" style="width:100%;max-width:360px;height:auto;">
+                                <circle cx="55" cy="48" r="36" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                                <path d="M55 48 L55 12 A36 36 0 0 1 91 48 Z" fill="#2563eb"/>
+                                <text x="55" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1/4 (Seperempat)</text>
+                                <rect x="135" y="20" width="56" height="56" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                                <text x="163" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">s × s</text>
+                                <text x="163" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Persegi</text>
+                                <rect x="218" y="28" width="76" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                                <text x="256" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">p × l</text>
+                                <text x="256" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Persegi Panjang</text>
+                                <polygon points="342,22 312,74 372,74" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="342" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Segitiga</text>
+                            </svg>
+                        </div>
+                        <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:12px 14px;border-radius:10px;margin-bottom:12px;">
+                            <h4 style="margin:0 0 6px;color:#1d4ed8;">1. Konsep Pecahan</h4>
+                            <p style="margin:0;">Pecahan ditulis <strong>a / b</strong> (a = pembilang, b = penyebut). Contoh penjumlahan berpenyebut sama: 2/5 + 1/5 = <strong>3/5</strong>.</p>
+                        </div>
+                        <div style="background:#ecfdf5;border-left:4px solid #059669;padding:12px 14px;border-radius:10px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">2. Rumus Keliling & Luas</h4>
+                            <ul style="margin:0;padding-left:18px;font-size:13px;">
+                                <li><strong>Persegi:</strong> K = 4 × s | L = s × s</li>
+                                <li><strong>Persegi Panjang:</strong> K = 2 × (p + l) | L = p × l</li>
+                                <li><strong>Segitiga:</strong> L = 1/2 × alas × tinggi</li>
+                            </ul>
+                        </div>`,
+                    quiz: {
+                        q: 'Sebuah persegi memiliki panjang sisi 8 cm. Berapakah luasnya?',
+                        options: ['32 cm²', '64 cm²', '16 cm²'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-4',
+                    title: 'Ebook IPAS & Bahasa Indonesia SD',
+                    level: 'SD',
+                    desc: 'Rangkuman ekosistem, tata surya, ide pokok paragraf, dan panduan menulis kalimat efektif.',
+                    link: '',
+                    content: `
+                        <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:8px;">Diagram Alur Rantai Makanan</div>
+                            <svg viewBox="0 0 400 72" style="width:100%;max-width:380px;height:auto;">
+                                <rect x="4" y="16" width="82" height="40" rx="10" fill="#16a34a"/><text x="45" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Produsen</text>
+                                <polygon points="91,36 101,31 101,41" fill="#059669" transform="rotate(180 96 36)"/>
+                                <rect x="108" y="16" width="84" height="40" rx="10" fill="#2563eb"/><text x="150" y="40" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Konsumen I</text>
+                                <polygon points="197,36 207,31 207,41" fill="#059669" transform="rotate(180 202 36)"/>
+                                <rect x="214" y="16" width="84" height="40" rx="10" fill="#ea580c"/><text x="256" y="40" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Konsumen II</text>
+                                <polygon points="303,36 313,31 313,41" fill="#059669" transform="rotate(180 308 36)"/>
+                                <rect x="320" y="16" width="76" height="40" rx="10" fill="#7c3aed"/><text x="358" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Pengurai</text>
+                            </svg>
+                        </div>
+                        <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:12px 14px;border-radius:10px;margin-bottom:10px;">
+                            <h4 style="margin:0 0 6px;color:#0f172a;">1. Urutan Planet Tata Surya</h4>
+                            <p style="margin:0;font-size:13px;">Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.</p>
+                        </div>
+                        <div style="background:#eff6ff;border-left:4px solid #2563eb;padding:12px 14px;border-radius:10px;">
+                            <h4 style="margin:0 0 6px;color:#1d4ed8;">2. Bahasa Indonesia: Ide Pokok</h4>
+                            <p style="margin:0;font-size:13px;">Ide pokok adalah gagasan utama yang menjadi inti pembahasan dalam suatu paragraf, biasanya terletak di kalimat utama.</p>
+                        </div>`,
+                    quiz: {
+                        q: 'Makhluk hidup yang berperan sebagai produsen dalam rantai makanan adalah...',
+                        options: ['Kelinci', 'Tumbuhan hijau', 'Elang'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-5',
+                    title: 'Modul Matematika SMP: Aljabar & Persamaan Linear',
+                    level: 'SMP',
+                    desc: 'Konsep operasi bentuk aljabar, persamaan linear satu variabel, dan pembahasan soal bertahap.',
+                    link: '',
+                    content: `
+                        <div style="background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#3730a3;margin-bottom:8px;">Visualisasi Neraca Persamaan Linear</div>
+                            <svg viewBox="0 0 360 95" style="width:100%;max-width:340px;height:auto;">
+                                <polygon points="180,42 162,84 198,84" fill="#4f46e5"/>
+                                <line x1="60" y1="42" x2="300" y2="42" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="45" y="14" width="90" height="26" rx="8" fill="#2563eb"/><text x="90" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">2x + 4</text>
+                                <rect x="225" y="14" width="90" height="26" rx="8" fill="#059669"/><text x="270" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">12</text>
+                                <text x="180" y="31" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="900">=</text>
+                            </svg>
+                        </div>
+                        <div style="background:#f8fafc;border-left:4px solid #4f46e5;padding:12px 14px;border-radius:10px;margin-bottom:10px;">
+                            <h4 style="margin:0 0 6px;color:#3730a3;">1. Unsur Bentuk Aljabar</h4>
+                            <p style="margin:0;font-size:13px;">Pada <strong>3x + 5</strong>: <strong>x</strong> = variabel, <strong>3</strong> = koefisien, dan <strong>5</strong> = konstanta.</p>
+                        </div>
+                        <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:12px 14px;border-radius:10px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">2. Contoh Penyelesaian PLSV</h4>
+                            <p style="margin:0;font-size:13px;">2x + 4 = 12 → 2x = 12 - 4 → 2x = 8 → <strong>x = 4</strong>.</p>
+                        </div>`,
+                    quiz: {
+                        q: 'Jika 3x = 15, maka nilai x adalah...',
+                        options: ['3', '5', '12'],
+                        answer: 1
+                    }
+                },
+                {
+                    id: 'mod-6',
+                    title: 'Ebook IPA Terpadu SMP: Gerak, Gaya & Energi',
+                    level: 'SMP',
+                    desc: 'Rumus praktis fisika dasar, contoh penerapan sehari-hari, serta soal evaluasi untuk kelas 7–9 SMP.',
+                    link: '',
+                    content: `
+                        <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;">
+                            <div style="font-size:12px;font-weight:700;color:#1e40af;margin-bottom:8px;">Segitiga Rumus GLB & Ilustrasi Gaya Newton</div>
+                            <svg viewBox="0 0 380 110" style="width:100%;max-width:360px;height:auto;">
+                                <polygon points="90,12 22,98 158,98" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+                                <line x1="56" y1="55" x2="124" y2="55" stroke="#1d4ed8" stroke-width="2"/>
+                                <line x1="90" y1="55" x2="90" y2="98" stroke="#1d4ed8" stroke-width="2"/>
+                                <text x="90" y="46" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">s</text>
+                                <text x="64" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">v</text>
+                                <text x="116" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">t</text>
+                                <rect x="220" y="44" width="76" height="44" rx="8" fill="#059669" stroke="#065f46" stroke-width="2"/>
+                                <text x="258" y="71" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">m (kg)</text>
+                                <line x1="298" y1="66" x2="352" y2="66" stroke="#dc2626" stroke-width="4"/>
+                                <polygon points="352,58 368,66 352,74" fill="#dc2626"/>
+                                <text x="330" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">F = m × a</text>
+                            </svg>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                            <div style="background:#f8fafc;border-left:4px solid #2563eb;padding:10px 12px;border-radius:8px;font-size:13px;">
+                                <strong style="color:#1d4ed8;">1. GLB</strong><br>Rumus: <strong>v = s / t</strong><br><span style="color:#64748b;font-size:11px;">v = kecepatan, s = jarak, t = waktu</span>
+                            </div>
+                            <div style="background:#fef2f2;border-left:4px solid #dc2626;padding:10px 12px;border-radius:8px;font-size:13px;">
+                                <strong style="color:#b91c1c;">2. Hukum II Newton</strong><br>Rumus: <strong>F = m × a</strong><br><span style="color:#64748b;font-size:11px;">F = gaya, m = massa, a = percepatan</span>
+                            </div>
+                        </div>
+                        <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:12px 14px;border-radius:10px;font-size:13px;">
+                            <h4 style="margin:0 0 6px;color:#047857;">3. Energi Kinetik & Potensial</h4>
+                            <ul style="margin:0;padding-left:18px;">
+                                <li><strong>Energi Kinetik:</strong> Ek = ½ × m × v²</li>
+                                <li><strong>Energi Potensial:</strong> Ep = m × g × h</li>
+                            </ul>
+                        </div>`,
+                    quiz: {
+                        q: 'Sebuah benda bermassa 2 kg didorong dengan percepatan 3 m/s². Berapa besar gayanya?',
+                        options: ['5 N', '6 N', '8 N'],
+                        answer: 1
+                    }
+                }
+            ],
+            orders: [
+                {
+                    id: 'ORD-1001', date: '20 Des 2026', memberId: 'mem-1', student: 'Aisyah Putri', parent: 'Budi Santoso',
+                    wa: '081299887766', grade: 'SD (Kelas 1 - 6)', items: 'Paket Reguler SD (Kelas 1 - 6)',
+                    total: 295000, status: 'Lunas', tutorId: 'tut-1', meetingsDone: 4, totalMeetings: 12,
+                    notes: 'Pertemuan 1-4: Perkalian & pecahan berjalan lancar.'
+                }
+            ]
+        };
+
+        let cmsData = {};
+        let cart = [];
+        let appliedPromo = null;
+        let selectedLevel = 'Semua';
+        let currentUser = null; // null (Tamu) | { role: 'member'|'tutor'|'admin', id?: string }
+
+        const formatRupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+        function getLevelGroup(lvl) {
+            const s = String(lvl || '').toLowerCase();
+            if (s.includes('calistung')) return 'Calistung';
+            if (s.includes('smp') || s.includes('7') || s.includes('8') || s.includes('9')) return 'SMP';
+            return 'SD';
+        }
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+        function loadCmsData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                cmsData = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+                if (!cmsData.modules) cmsData.modules = JSON.parse(JSON.stringify(DEFAULT_DATA.modules));
+            } catch (e) { cmsData = JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+        }
+        const saveCmsData = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
+        function resetAllData() {
+            cmsData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveCmsData(); renderPublicView(); renderAdminView(); showToast('Data direset ke awal.');
+        }
+
+        function showView(view) {
+            ['public-view', 'member-view', 'tutor-view', 'admin-view'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== view + '-view');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (view === 'member') renderMemberView();
+            if (view === 'tutor') renderTutorView();
+            if (view === 'admin') renderAdminView();
+        }
+
+        function updateAuthNav() {
+            const area = document.getElementById('auth-nav-area');
+            if (!currentUser) {
+                area.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-full bg-[#0F2A4A] hover:bg-blue-900 text-white text-xs font-bold shadow-sm transition">Member</button>
+                    <button onclick="openTutorAuthModal()" class="px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm hidden sm:inline-block transition">Tentor</button>
+                    <button onclick="openAdminAuthModal()" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">Admin</button>`;
+            } else if (currentUser.role === 'member') {
+                area.innerHTML = `<button onclick="showView('member')" class="px-4 py-2 rounded-full bg-[#0F2A4A] text-white text-xs font-bold">Akun Member</button>`;
+            } else if (currentUser.role === 'tutor') {
+                area.innerHTML = `<button onclick="showView('tutor')" class="px-4 py-2 rounded-full bg-emerald-700 text-white text-xs font-bold">Portal Tentor</button>`;
+            } else {
+                area.innerHTML = `<button onclick="showView('admin')" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold">Dashboard Admin</button>`;
+            }
+        }
+
+        // ---- PUBLIC ----
+        function renderPublicView() {
+            const b = cmsData.brand;
+            document.getElementById('nav-brand-name').textContent = b.name;
+            document.getElementById('nav-brand-tagline').textContent = b.tagline;
+            document.getElementById('contact-address').textContent = b.address;
+            document.getElementById('contact-wa-display').textContent = b.waDisplay;
+            document.getElementById('contact-hours').textContent = b.hours;
+            document.getElementById('hero-coverage-text').textContent = b.coverageAreas.join(', ');
+            const ig = (b.instagram || 'socia.academy').replace(/^@/, '');
+            document.getElementById('contact-ig-display').textContent = '@' + ig;
+            document.getElementById('contact-ig-link').href = 'https://instagram.com/' + ig;
+            document.getElementById('footer-brand-name').textContent = b.name;
+            document.getElementById('footer-brand-tagline').textContent = b.tagline;
+
+            renderProgramFilters();
+            renderProgramsGrid();
+            renderSchedulesSection();
+            renderPromosSection();
+            updateAuthNav();
+            updateCartBadge();
+        }
+
+        function renderProgramFilters() {
+            const cats = ['Semua', 'Calistung', 'SD', 'SMP'];
+            document.getElementById('program-filters').innerHTML = cats.map(c =>
+                `<button onclick="selectedLevel='${c}';renderProgramFilters();renderProgramsGrid()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold ${selectedLevel === c ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">${c}</button>`
+            ).join('');
+        }
+
+        function renderProgramsGrid() {
+            const q = (document.getElementById('program-search')?.value || '').toLowerCase();
+            const list = cmsData.programs.filter(p => (selectedLevel === 'Semua' || p.level.includes(selectedLevel)) && (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+            document.getElementById('programs-grid').innerHTML = list.map(p => `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">${p.level}</span>
+                            ${p.badge ? `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">${p.badge}</span>` : ''}
+                        </div>
+                        <h3 class="font-heading text-lg font-extrabold text-slate-900">${p.name}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">${p.desc}</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <div class="text-xs text-slate-400 line-through">${formatRupiah(p.price)}</div>
+                            <div class="font-heading text-2xl font-extrabold text-blue-700">${formatRupiah(p.promoPrice)}</div>
+                            <div class="text-[11px] text-slate-500">${p.unit}</div>
+                        </div>
+                    </div>
+                    <button onclick="addToCart('${p.id}')" class="mt-5 w-full py-3 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i> ${currentUser?.role === 'member' ? 'Tambah ke Keranjang' : 'Login Member untuk Pesan'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderSchedulesSection() {
+            const lvl = document.getElementById('schedule-filter-level')?.value || 'Semua';
+            const list = cmsData.schedules.filter(s => lvl === 'Semua' || s.level === lvl);
+            const tName = id => cmsData.tutors.find(t => t.id === id)?.name || '-';
+            document.getElementById('schedules-tbody').innerHTML = list.map(s => `
+                <tr><td class="py-4 px-5"><strong>${s.days}</strong><div class="text-xs text-slate-500">${s.time}</div></td><td class="py-4 px-5"><span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">${s.level}</span></td><td class="py-4 px-5">${s.subject}</td><td class="py-4 px-5 text-xs text-slate-600">${tName(s.tutorId)}</td><td class="py-4 px-5 text-right"><span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">${s.quota}</span></td></tr>
+            `).join('');
+            document.getElementById('schedules-mobile').innerHTML = list.map(s => `
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs space-y-1"><div class="flex justify-between"><strong>${s.level}</strong><span class="text-emerald-700 font-bold">${s.quota}</span></div><div class="font-bold text-sm">${s.subject}</div><div>${s.days} • ${s.time} • ${tName(s.tutorId)}</div></div>
+            `).join('');
+        }
+
+        function renderPromosSection() {
+            document.getElementById('promos-grid').innerHTML = cmsData.promos.map(pr => `
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Hemat ${formatRupiah(pr.amount)}</span><h3 class="font-heading text-lg font-bold text-slate-900 mt-3">${pr.title}</h3><p class="text-xs text-slate-600 mt-1">${pr.desc}</p></div>
+                    <div class="mt-4 flex items-center justify-between bg-slate-50 px-4 py-2 rounded-xl border border-dashed border-slate-300"><span class="font-mono font-bold text-blue-700 text-sm">${pr.code}</span><button onclick="claimPromo('${pr.code}')" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Klaim</button></div>
+                </div>
+            `).join('');
+        }
+
+        // ---- CART (MEMBER ONLY) ----
+        function isMemberInCoverage() {
+            if (!currentUser || currentUser.role !== 'member') return false;
+            const mem = cmsData.members.find(m => m.id === currentUser.id);
+            if (!mem) return false;
+            const allowed = cmsData.brand.coverageAreas.map(a => a.toLowerCase());
+            return allowed.includes((mem.district || '').toLowerCase());
+        }
+        function addToCart(progId) {
+            if (!currentUser || currentUser.role !== 'member') {
+                showToast('Tamu tidak dapat memesan. Silakan Masuk / Daftar sebagai Member terlebih dahulu.');
+                openAuthModal('login');
+                return;
+            }
+            if (!isMemberInCoverage()) {
+                showToast('Mohon maaf, layanan tentor kami belum tersedia di wilayah Anda. Kami akan segera hadir untuk menemani perjalanan belajar Anda. Nantikan kabar baik dari kami!');
+                return;
+            }
+            const prog = cmsData.programs.find(p => p.id === progId);
+            if (prog && !cart.find(c => c.id === progId)) {
+                cart.push(prog);
+                showToast(`"${prog.name}" ditambahkan ke keranjang.`);
+            }
+            updateCartBadge();
+        }
+        function updateCartBadge() {
+            const b = document.getElementById('cart-badge');
+            b.textContent = cart.length;
+            b.classList.toggle('hidden', cart.length === 0);
+        }
+        function openCartModal() {
+            if (!currentUser || currentUser.role !== 'member') {
+                showToast('Silakan Masuk / Daftar sebagai Member untuk membuka keranjang.');
+                openAuthModal('login');
+                return;
+            }
+            document.getElementById('cart-modal').classList.remove('hidden');
+            renderCartModal();
+        }
+        function closeCartModal() { document.getElementById('cart-modal').classList.add('hidden'); }
+        function claimPromo(code) {
+            document.getElementById('cart-promo-input').value = code;
+            applyPromoCode();
+            openCartModal();
+        }
+        function applyPromoCode() {
+            const code = document.getElementById('cart-promo-input').value.trim().toUpperCase();
+            appliedPromo = cmsData.promos.find(p => p.code.toUpperCase() === code) || null;
+            showToast(appliedPromo ? `Promo ${appliedPromo.code} diterapkan!` : 'Kode promo tidak ditemukan.');
+            renderCartModal();
+        }
+        function renderCartModal() {
+            const sub = cart.reduce((s, i) => s + Number(i.promoPrice || i.price), 0);
+            const disc = appliedPromo && sub > 0 ? Number(appliedPromo.amount) : 0;
+            const tot = Math.max(0, sub - disc);
+            document.getElementById('cart-items-container').innerHTML = cart.length ? cart.map(i => `
+                <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-200"><div class="text-sm font-bold">${i.name}<div class="text-xs text-blue-600">${formatRupiah(i.promoPrice)}</div></div><button onclick="cart=cart.filter(x=>x.id!=='${i.id}');updateCartBadge();renderCartModal()" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
+            `).join('') : '<div class="text-center text-xs text-slate-400 py-4">Keranjang kosong.</div>';
+            document.getElementById('cart-subtotal').textContent = formatRupiah(sub);
+            document.getElementById('cart-discount').textContent = '- ' + formatRupiah(disc);
+            document.getElementById('cart-total').textContent = formatRupiah(tot);
+        }
+        function submitRegistrationToWhatsApp(e) {
+            e.preventDefault();
+            if (!isMemberInCoverage()) {
+                showToast('Mohon maaf, layanan tentor kami belum tersedia di wilayah Anda. Kami akan segera hadir untuk menemani perjalanan belajar Anda. Nantikan kabar baik dari kami!');
+                return;
+            }
+            if (!cart.length) return showToast('Tambahkan minimal 1 paket kelas.');
+            const mem = cmsData.members.find(m => m.id === currentUser.id);
+            const sub = cart.reduce((s, i) => s + Number(i.promoPrice || i.price), 0);
+            const disc = appliedPromo ? Number(appliedPromo.amount) : 0;
+            const tot = Math.max(0, sub - disc);
+            const student = document.getElementById('reg-name').value.trim();
+            const grade = document.getElementById('reg-grade').value;
+            const items = cart.map(i => i.name).join(', ');
+            const regId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+            cmsData.orders.unshift({
+                id: regId, date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+                memberId: mem.id, student, parent: mem.name, wa: mem.wa, grade, items, total: tot,
+                status: 'Menunggu Pembayaran', tutorId: '', meetingsDone: 0, totalMeetings: 12, notes: ''
+            });
+            saveCmsData();
+            const msg = `Halo Admin ${cmsData.brand.name}, saya Member *${mem.name}* mendaftarkan *${student}* (${grade}) untuk paket *${items}*. Total setelah promo: *${formatRupiah(tot)}*. ID: *${regId}*`;
+            cart = []; appliedPromo = null; updateCartBadge(); closeCartModal();
+            window.open(`https://wa.me/${cmsData.brand.waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+            showToast('Pesanan tersimpan & membuka WhatsApp Admin.');
+        }
+        function openWaConsult() {
+            window.open(`https://wa.me/${cmsData.brand.waNumber}?text=${encodeURIComponent('Halo Admin ' + cmsData.brand.name + ', saya ingin konsultasi program les.')}`, '_blank');
+        }
+
+        // ---- AUTH MODALS ----
+        function openAuthModal(mode = 'login') { document.getElementById('auth-modal').classList.remove('hidden'); switchAuthMode(mode); }
+        function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+        function switchAuthMode(mode) {
+            const isL = mode === 'login';
+            document.getElementById('login-form').classList.toggle('hidden', !isL);
+            document.getElementById('register-form').classList.toggle('hidden', isL);
+            document.getElementById('auth-tab-login').className = isL ? 'flex-1 py-2 rounded-lg bg-white shadow-sm text-xs font-bold text-slate-900' : 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-500';
+            document.getElementById('auth-tab-register').className = !isL ? 'flex-1 py-2 rounded-lg bg-white shadow-sm text-xs font-bold text-slate-900' : 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-500';
+        }
+        function handleMemberLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value;
+            const mem = cmsData.members.find(m => m.username === u && m.password === p);
+            if (!mem) return showToast('Username atau password Member salah.');
+            currentUser = { role: 'member', id: mem.id };
+            closeAuthModal(); updateAuthNav(); renderProgramsGrid(); showView('member');
+        }
+        function handleMemberRegister(e) {
+            e.preventDefault();
+            const district = document.getElementById('reg-acc-district').value;
+            const level = document.getElementById('reg-acc-level').value;
+            const allowed = cmsData.brand.coverageAreas.map(a => a.toLowerCase());
+            const inCoverage = allowed.includes(district.toLowerCase());
+            const username = document.getElementById('reg-acc-user').value.trim();
+            if (cmsData.members.some(m => m.username === username)) return showToast('Username sudah dipakai.');
+            const mem = {
+                id: 'mem-' + Date.now(),
+                name: document.getElementById('reg-acc-name').value.trim(),
+                wa: document.getElementById('reg-acc-wa').value.trim(),
+                level: level || 'SD',
+                district,
+                address: document.getElementById('reg-acc-address').value.trim(),
+                username,
+                password: document.getElementById('reg-acc-pass').value
+            };
+            cmsData.members.push(mem); saveCmsData();
+            currentUser = { role: 'member', id: mem.id };
+            closeAuthModal(); updateAuthNav(); renderProgramsGrid(); showView('member');
+            if (inCoverage) {
+                showToast('Pendaftaran Member berhasil! Anda dapat memesan kelas & mengakses modul gratis.');
+            } else {
+                showToast('Akun Member berhasil dibuat! Nikmati modul belajar gratis kami di tab Modul & Ebook Gratis.');
+            }
+        }
+
+        function openTutorAuthModal() { document.getElementById('tutor-auth-modal').classList.remove('hidden'); }
+        function closeTutorAuthModal() { document.getElementById('tutor-auth-modal').classList.add('hidden'); }
+        function handleTutorLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('tutor-login-user').value.trim();
+            const p = document.getElementById('tutor-login-pass').value;
+            const tut = cmsData.tutors.find(t => t.username === u && t.password === p);
+            if (!tut) return showToast('Username atau password Tentor salah.');
+            currentUser = { role: 'tutor', id: tut.id };
+            closeTutorAuthModal(); updateAuthNav(); showView('tutor');
+        }
+
+        function openAdminAuthModal() { document.getElementById('admin-auth-modal').classList.remove('hidden'); }
+        function closeAdminAuthModal() { document.getElementById('admin-auth-modal').classList.add('hidden'); }
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('admin-login-username').value.trim();
+            const p = document.getElementById('admin-login-password').value;
+            if (u === cmsData.admin.username && p === cmsData.admin.password) {
+                currentUser = { role: 'admin' };
+                closeAdminAuthModal(); updateAuthNav(); showView('admin');
+            } else showToast('Username atau password Admin salah.');
+        }
+        function logoutUser() { currentUser = null; cart = []; updateCartBadge(); updateAuthNav(); renderProgramsGrid(); showView('public'); showToast('Berhasil keluar.'); }
+
+        // ---- MEMBER PORTAL ----
+        function switchMemberTab(tab) {
+            document.querySelectorAll('.mtab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('mtab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.mtab-btn').forEach(b => b.className = b.dataset.mtab === tab ? 'mtab-btn px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap' : 'mtab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap');
+        }
+        function renderMemberView() {
+            const mem = cmsData.members.find(m => m.id === currentUser?.id);
+            if (!mem) return;
+            const lvl = mem.level || 'SD';
+            document.getElementById('member-welcome-text').textContent = `${mem.name} • Jenjang ${lvl} • Kec. ${mem.district}`;
+            document.getElementById('mem-edit-name').value = mem.name;
+            document.getElementById('mem-edit-level').value = lvl;
+            document.getElementById('mem-edit-wa').value = mem.wa;
+            document.getElementById('mem-edit-address').value = mem.address;
+            document.getElementById('mem-edit-username').value = mem.username;
+            const orders = cmsData.orders.filter(o => o.memberId === mem.id);
+            document.getElementById('member-orders-list').innerHTML = orders.length ? orders.map(o => {
+                const pct = Math.round(((o.meetingsDone || 0) / (o.totalMeetings || 12)) * 100);
+                const tName = cmsData.tutors.find(t => t.id === o.tutorId)?.name || 'Menunggu penjadwalan';
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap justify-between gap-2">
+                            <div><div class="font-bold text-sm text-slate-900">${o.id} • ${o.items}</div><div class="text-xs text-slate-500">Siswa: ${o.student} • Tentor: ${tName}</div></div>
+                            <div class="flex items-center gap-2"><span class="font-bold text-sm">${formatRupiah(o.total)}</span><span class="px-2.5 py-1 rounded-full text-xs font-bold ${o.status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${o.status}</span></div>
+                        </div>
+                        ${o.status === 'Lunas' ? `
+                            <div class="bg-slate-50 p-3 rounded-xl space-y-1.5">
+                                <div class="flex justify-between text-xs font-semibold"><span>Progres Kehadiran</span><span>${o.meetingsDone || 0} / ${o.totalMeetings || 12} Pertemuan (${pct}%)</span></div>
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-600" style="width:${pct}%"></div></div>
+                                ${o.notes ? `<div class="text-xs text-slate-600 pt-1"><strong>Catatan Tentor:</strong> ${o.notes}</div>` : ''}
+                            </div>
+                            <div class="flex justify-end">
+                                <button onclick="openReceiptModal('${o.id}')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-invoice"></i> Lihat & Cetak Kuitansi
+                                </button>
+                            </div>` : ''}
+                    </div>`;
+            }).join('') : '<p class="text-sm text-slate-500">Belum ada pesanan kelas.</p>';
+            renderMemberModules();
+        }
+        function renderMemberModules() {
+            const mem = cmsData.members.find(m => m.id === currentUser?.id);
+            const lvl = mem?.level || 'Kelas 4 SD';
+            const group = getLevelGroup(lvl);
+            const badge = document.getElementById('member-module-level-badge');
+            if (badge) badge.textContent = 'Jenjang: ' + lvl;
+            const sub = document.getElementById('member-module-subtitle');
+            if (sub) sub.textContent = `Menampilkan modul jenjang ${group} untuk ${lvl} — ubah kelas di tab Edit Akun jika sudah naik kelas.`;
+            const list = (cmsData.modules || []).filter(m => m.level === lvl || m.level === group);
+            document.getElementById('member-modules-list').innerHTML = list.length ? list.map(m => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold mb-2">${m.level}</span>
+                        <h4 class="font-heading font-bold text-sm text-slate-900">${m.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${m.desc}</p>
+                    </div>
+                    ${m.link
+                        ? `<a href="${m.link}" target="_blank" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold text-center inline-flex items-center justify-center gap-1.5"><i class="fa-solid fa-download"></i> Buka / Unduh Modul</a>`
+                        : `<button type="button" onclick="openModuleReader('${m.id}')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"><i class="fa-solid fa-book-open"></i> Baca Modul Gratis</button>`
+                    }
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500 col-span-full">Belum ada modul untuk jenjang ini.</p>';
+        }
+        function openModuleReader(modId) {
+            const m = (cmsData.modules || []).find(x => x.id === modId);
+            if (!m) return;
+            document.getElementById('reader-mod-level').textContent = m.level;
+            document.getElementById('reader-mod-title').textContent = m.title;
+            const bodyHtml = m.content
+                ? m.content
+                : `<p>${m.desc}</p><p class="text-xs text-slate-500 mt-3">Materi lengkap dapat diunduh melalui tautan yang disediakan Admin atau dibaca langsung di halaman ini.</p>`;
+            const quizHtml = m.quiz ? `
+                <div class="mt-5 p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700"><i class="fa-solid fa-bolt"></i> Kuis Mini Interaktif</div>
+                    <div class="text-sm font-bold text-slate-900">${m.quiz.q}</div>
+                    <div class="flex flex-wrap gap-2">
+                        ${m.quiz.options.map((opt, idx) => `
+                            <button type="button" onclick="checkModuleQuiz(${idx}, ${m.quiz.answer}, this)" class="px-3.5 py-2 rounded-xl bg-white border border-indigo-200 hover:border-indigo-500 text-xs font-bold text-slate-800 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="reader-quiz-feedback" class="hidden text-xs font-bold pt-1"></div>
+                </div>
+            ` : '';
+            document.getElementById('reader-mod-content').innerHTML = `
+                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs text-blue-900 mb-3">${m.desc}</div>
+                <div class="prose prose-sm max-w-none space-y-2">${bodyHtml}</div>
+                ${quizHtml}
+            `;
+            document.getElementById('module-reader-modal').dataset.modId = m.id;
+            document.getElementById('module-reader-modal').classList.remove('hidden');
+        }
+        function checkModuleQuiz(selected, answer, btn) {
+            const fb = document.getElementById('reader-quiz-feedback');
+            if (!fb) return;
+            fb.classList.remove('hidden');
+            if (selected === answer) {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 border border-emerald-600 text-xs font-bold text-white transition';
+                fb.className = 'text-xs font-bold pt-1 text-emerald-700';
+                fb.textContent = '🎉 Benar sekali! Pemahaman Anda sangat baik.';
+            } else {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-red-100 border border-red-400 text-xs font-bold text-red-700 transition';
+                fb.className = 'text-xs font-bold pt-1 text-red-600';
+                fb.textContent = 'Kurang tepat, coba pelajari ilustrasi di atas lalu pilih lagi ya!';
+            }
+        }
+        function closeModuleReader() {
+            document.getElementById('module-reader-modal').classList.add('hidden');
+        }
+        function printModuleReader() {
+            const modId = document.getElementById('module-reader-modal').dataset.modId;
+            const m = (cmsData.modules || []).find(x => x.id === modId);
+            if (!m) return;
+            const win = window.open('', '', 'width=840,height=720');
+            win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${m.title}</title><style>@page{size:A4 portrait;margin:14mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{font-family:'Segoe UI',Arial,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:18px;line-height:1.6;}.sheet{max-width:740px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;overflow:hidden;}.top{background:#0f172a;color:#fff;padding:20px 24px;border-bottom:4px solid #2563eb;}.badge{display:inline-block;background:#2563eb;color:#fff;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:6px;}h1{font-size:20px;margin:0 0 4px;}.sub{font-size:11.5px;color:#93c5fd;}.body{padding:22px 24px;}.footer{border-top:1px dashed #cbd5e1;padding:12px 24px;font-size:11px;color:#64748b;display:flex;justify-content:space-between;background:#f8fafc;}@media print{body{background:#fff;padding:0;}.sheet{border-color:#94a3b8;}}</style></head><body><div class="sheet"><div class="top"><span class="badge">${m.level}</span><h1>${m.title}</h1><div class="sub">Modul Pembelajaran Gratis — ${cmsData.brand.name} (${cmsData.brand.tagline})</div></div><div class="body">${m.content || '<p>' + m.desc + '</p>'}</div><div class="footer"><span>${cmsData.brand.name}</span><span>WhatsApp: ${cmsData.brand.waDisplay}</span></div></div><script>window.onload=function(){setTimeout(function(){window.print();window.close();},300);}<\/script></body></html>`);
+            win.document.close();
+        }
+        function saveMemberProfile(e) {
+            e.preventDefault();
+            const mem = cmsData.members.find(m => m.id === currentUser?.id);
+            mem.name = document.getElementById('mem-edit-name').value.trim();
+            mem.level = document.getElementById('mem-edit-level').value;
+            mem.wa = document.getElementById('mem-edit-wa').value.trim();
+            mem.address = document.getElementById('mem-edit-address').value.trim();
+            mem.username = document.getElementById('mem-edit-username').value.trim();
+            const np = document.getElementById('mem-edit-password').value;
+            if (np) mem.password = np;
+            saveCmsData(); renderMemberView(); showToast('Profil & jenjang kelas Member diperbarui.');
+        }
+
+        // ---- TENTOR PORTAL ----
+        function renderTutorView() {
+            const tut = cmsData.tutors.find(t => t.id === currentUser?.id);
+            if (!tut) return;
+            const pct = Number(cmsData.brand.feeSplit.tutor || 70);
+            const myOrders = cmsData.orders.filter(o => o.tutorId === tut.id);
+            const totalFee = myOrders.filter(o => o.status === 'Lunas').reduce((s, o) => s + (o.total * pct / 100), 0);
+            document.getElementById('tutor-welcome-text').textContent = `${tut.name} (${tut.subject})`;
+            document.getElementById('tutor-stat-students').textContent = myOrders.length;
+            document.getElementById('tutor-stat-fee').textContent = formatRupiah(totalFee);
+
+            const myScheds = cmsData.schedules.filter(s => s.tutorId === tut.id);
+            document.getElementById('tutor-schedules-list').innerHTML = myScheds.length ? myScheds.map(s => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"><div class="font-bold text-slate-900">${s.subject} (${s.level})</div><div>${s.days} • ${s.time}</div></div>
+            `).join('') : '<p class="text-xs text-slate-500">Belum ada jadwal mengajar.</p>';
+
+            document.getElementById('tutor-students-list').innerHTML = myOrders.length ? myOrders.map(o => `
+                <div class="p-4 rounded-xl border border-slate-200 space-y-2.5">
+                    <div class="flex justify-between items-start gap-2">
+                        <div><div class="font-bold text-sm">${o.student}</div><div class="text-xs text-slate-500">${o.items} • Fee: <strong class="text-emerald-700">${formatRupiah(o.total * pct / 100)}</strong></div></div>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${o.status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${o.status}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold">Pertemuan: ${o.meetingsDone || 0}/${o.totalMeetings || 12}</span>
+                        <button onclick="checkMeeting('${o.id}', 1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">+1 Hadir</button>
+                        <button onclick="checkMeeting('${o.id}', -1)" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">-1</button>
+                    </div>
+                </div>
+            `).join('') : '<p class="text-xs text-slate-500">Belum ada murid yang ditugaskan.</p>';
+
+            document.getElementById('tutor-fee-history-tbody').innerHTML = myOrders.length ? myOrders.map(o => `
+                <tr>
+                    <td class="py-3 pr-3"><strong>${o.id}</strong><div class="text-[11px] text-slate-400">${o.date}</div></td>
+                    <td class="py-3 pr-3"><strong>${o.student}</strong><div class="text-[11px] text-slate-500">${o.items}</div></td>
+                    <td class="py-3 pr-3 text-xs font-semibold text-slate-600">${o.meetingsDone || 0} / ${o.totalMeetings || 12}</td>
+                    <td class="py-3 pr-3 font-bold text-emerald-700">${formatRupiah(o.total * pct / 100)}</td>
+                    <td class="py-3 text-right">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${o.status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                            ${o.status === 'Lunas' ? 'Diterima (Lunas)' : 'Menunggu Pembayaran'}
+                        </span>
+                    </td>
+                </tr>
+            `).join('') : '<tr><td colspan="5" class="py-6 text-center text-xs text-slate-500">Belum ada riwayat pembayaran fee.</td></tr>';
+        }
+        function checkMeeting(orderId, delta) {
+            const ord = cmsData.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.meetingsDone = Math.max(0, Math.min(ord.totalMeetings || 12, (ord.meetingsDone || 0) + delta));
+            saveCmsData(); renderTutorView(); showToast('Checklist pertemuan diperbarui.');
+        }
+
+        // ---- ADMIN PORTAL ----
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.atab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('atab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.atab-btn').forEach(b => b.className = b.dataset.atab === tab ? 'atab-btn px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold whitespace-nowrap' : 'atab-btn px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold whitespace-nowrap');
+        }
+        function renderAdminView() {
+            const fs = cmsData.brand.feeSplit;
+            const rev = cmsData.orders.filter(o => o.status === 'Lunas').reduce((s, o) => s + Number(o.total || 0), 0);
+            document.getElementById('adm-stat-rev').textContent = formatRupiah(rev);
+            document.getElementById('lbl-pct-tutor').textContent = fs.tutor;
+            document.getElementById('lbl-pct-acc').textContent = fs.account;
+            document.getElementById('lbl-pct-ads').textContent = fs.ads;
+            document.getElementById('lbl-pct-dev').textContent = fs.dev;
+            document.getElementById('adm-stat-fee-tutor').textContent = formatRupiah(rev * fs.tutor / 100);
+            document.getElementById('adm-stat-fee-acc').textContent = formatRupiah(rev * fs.account / 100);
+            document.getElementById('adm-stat-fee-ads').textContent = formatRupiah(rev * fs.ads / 100);
+            document.getElementById('adm-stat-fee-dev').textContent = formatRupiah(rev * fs.dev / 100);
+
+            document.getElementById('adm-orders-tbody').innerHTML = cmsData.orders.map(o => `
+                <tr>
+                    <td class="py-3 pr-3"><strong>${o.id}</strong><div class="text-[11px] text-slate-400">${o.date}</div></td>
+                    <td class="py-3 pr-3"><strong>${o.student}</strong><div class="text-[11px] text-slate-500">${o.parent}</div></td>
+                    <td class="py-3 pr-3">${o.items}<div class="text-[11px] text-emerald-700 font-semibold">${o.meetingsDone || 0}/${o.totalMeetings || 12} pertemuan</div></td>
+                    <td class="py-3 pr-3 font-bold">${formatRupiah(o.total)}</td>
+                    <td class="py-3 pr-3">
+                        <select onchange="assignOrderTutor('${o.id}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white">
+                            <option value="">-- Pilih Tentor --</option>
+                            ${cmsData.tutors.map(t => `<option value="${t.id}" ${o.tutorId === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="py-3 pr-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${o.status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${o.status}</span></td>
+                    <td class="py-3 text-right whitespace-nowrap space-x-1.5">
+                        ${o.status === 'Lunas'
+                            ? `<button onclick="openReceiptModal('${o.id}')" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold">Kuitansi</button>`
+                            : `<button onclick="updateOrderStatus('${o.id}','Lunas')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Set Lunas</button>`
+                        }
+                        <button onclick="deleteAdminItem('orders','${o.id}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('adm-members-tbody').innerHTML = cmsData.members.map(m => {
+                const inCov = cmsData.brand.coverageAreas.map(a => a.toLowerCase()).includes((m.district || '').toLowerCase());
+                const mLvl = m.level || 'Kelas 4 SD';
+                const levelOpts = ['Calistung', 'Kelas 1 SD', 'Kelas 2 SD', 'Kelas 3 SD', 'Kelas 4 SD', 'Kelas 5 SD', 'Kelas 6 SD', 'Kelas 7 SMP', 'Kelas 8 SMP', 'Kelas 9 SMP'];
+                return `
+                <tr>
+                    <td class="py-3 pr-3"><strong>${m.name}</strong><div class="text-xs text-slate-500">${m.wa}</div></td>
+                    <td class="py-3 pr-3">${m.username}</td>
+                    <td class="py-3 pr-3">
+                        <select onchange="updateMemberLevel('${m.id}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                            ${levelOpts.map(opt => `<option value="${opt}" ${mLvl === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="py-3 pr-3"><span class="px-2 py-0.5 rounded ${inCov ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} text-xs font-bold">${m.district}${inCov ? '' : ' (Luar Area)'}</span></td>
+                    <td class="py-3 pr-3 text-xs">${m.address}</td>
+                    <td class="py-3 text-right"><button onclick="deleteAdminItem('members','${m.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('adm-modules-list').innerHTML = (cmsData.modules || []).map(m => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">${m.level}</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="editAdminModule('${m.id}')" class="text-blue-600 hover:text-blue-800" title="Edit Modul"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                <button onclick="deleteAdminItem('modules','${m.id}')" class="text-red-500 hover:text-red-700" title="Hapus Modul"><i class="fa-solid fa-trash text-xs"></i></button>
+                            </div>
+                        </div>
+                        <div class="font-bold text-sm text-slate-900">${m.title}</div>
+                        <p class="text-xs text-slate-500 mt-1">${m.desc}</p>
+                        ${m.link ? `<a href="${m.link}" target="_blank" class="text-[11px] text-blue-600 hover:underline mt-1 inline-block truncate max-w-full">${m.link}</a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('adm-programs-list').innerHTML = cmsData.programs.map(p => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-start"><div><div class="font-bold text-sm">${p.name}</div><div class="text-xs text-slate-500">${formatRupiah(p.promoPrice)}</div></div><button onclick="deleteAdminItem('programs','${p.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
+            `).join('');
+
+            document.getElementById('adm-schedules-list').innerHTML = cmsData.schedules.map(s => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center text-xs sm:text-sm"><div><strong>[${s.level}] ${s.subject}</strong> — ${s.days} (${s.time})</div><button onclick="deleteAdminItem('schedules','${s.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
+            `).join('');
+
+            document.getElementById('adm-promos-list').innerHTML = cmsData.promos.map(pr => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center text-xs sm:text-sm"><div><strong>${pr.code}</strong> — Potongan ${formatRupiah(pr.amount)}</div><button onclick="deleteAdminItem('promos','${pr.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
+            `).join('');
+
+            document.getElementById('set-brand').value = cmsData.brand.name;
+            document.getElementById('set-tagline').value = cmsData.brand.tagline;
+            document.getElementById('set-wa').value = cmsData.brand.waNumber;
+            document.getElementById('set-ig').value = cmsData.brand.instagram || '';
+            document.getElementById('set-areas').value = cmsData.brand.coverageAreas.join(', ');
+            document.getElementById('set-pct-tutor').value = fs.tutor;
+            document.getElementById('set-pct-acc').value = fs.account;
+            document.getElementById('set-pct-ads').value = fs.ads;
+            document.getElementById('set-pct-dev').value = fs.dev;
+            document.getElementById('set-admin-user').value = cmsData.admin.username;
+        }
+
+        function assignOrderTutor(orderId, tutorId) {
+            const ord = cmsData.orders.find(o => o.id === orderId);
+            if (ord) { ord.tutorId = tutorId; saveCmsData(); showToast('Tentor ditugaskan.'); }
+        }
+        function updateMemberLevel(memberId, newLevel) {
+            const mem = cmsData.members.find(m => m.id === memberId);
+            if (mem) {
+                mem.level = newLevel;
+                saveCmsData();
+                showToast(`Jenjang kelas ${mem.name} diubah ke ${newLevel}.`);
+            }
+        }
+        function updateOrderStatus(orderId, status) {
+            const ord = cmsData.orders.find(o => o.id === orderId);
+            if (ord) { ord.status = status; saveCmsData(); renderAdminView(); showToast('Status diperbarui.'); }
+        }
+        function addAdminTutor(e) {
+            e.preventDefault();
+            cmsData.tutors.push({
+                id: 'tut-' + Date.now(),
+                name: document.getElementById('tut-name').value.trim(),
+                subject: document.getElementById('tut-subject').value.trim(),
+                username: document.getElementById('tut-user').value.trim(),
+                password: document.getElementById('tut-pass').value
+            });
+            e.target.reset(); saveCmsData(); renderAdminView(); showToast('Akun Tentor dibuat.');
+        }
+        function addAdminProgram(e) {
+            e.preventDefault();
+            cmsData.programs.push({
+                id: 'prog-' + Date.now(),
+                name: document.getElementById('prog-name').value.trim(),
+                level: document.getElementById('prog-level').value,
+                price: Number(document.getElementById('prog-price').value),
+                promoPrice: Number(document.getElementById('prog-promo').value),
+                unit: '/ bulan', badge: 'Baru', desc: document.getElementById('prog-desc').value.trim()
+            });
+            e.target.reset(); saveCmsData(); renderPublicView(); renderAdminView(); showToast('Program ditambahkan.');
+        }
+        function addAdminSchedule(e) {
+            e.preventDefault();
+            cmsData.schedules.push({
+                id: 'sch-' + Date.now(),
+                days: document.getElementById('sched-days').value.trim(),
+                time: document.getElementById('sched-time').value.trim(),
+                level: document.getElementById('sched-level').value,
+                subject: document.getElementById('sched-subject').value.trim(),
+                tutorId: document.getElementById('sched-tutor-id').value,
+                quota: document.getElementById('sched-quota').value.trim()
+            });
+            e.target.reset(); saveCmsData(); renderPublicView(); renderAdminView(); showToast('Jadwal ditambahkan.');
+        }
+        function addAdminPromo(e) {
+            e.preventDefault();
+            cmsData.promos.push({
+                id: 'prm-' + Date.now(),
+                code: document.getElementById('promo-code').value.trim().toUpperCase(),
+                title: document.getElementById('promo-title').value.trim(),
+                amount: Number(document.getElementById('promo-amount').value),
+                desc: document.getElementById('promo-desc').value.trim()
+            });
+            e.target.reset(); saveCmsData(); renderPublicView(); renderAdminView(); showToast('Promo ditambahkan.');
+        }
+        function saveAdminModule(e) {
+            e.preventDefault();
+            if (!cmsData.modules) cmsData.modules = [];
+            const id = document.getElementById('mod-edit-id').value;
+            const payload = {
+                title: document.getElementById('mod-title').value.trim(),
+                level: document.getElementById('mod-level').value,
+                link: document.getElementById('mod-link').value.trim(),
+                desc: document.getElementById('mod-desc').value.trim()
+            };
+            if (id) {
+                const idx = cmsData.modules.findIndex(m => m.id === id);
+                if (idx !== -1) cmsData.modules[idx] = { ...cmsData.modules[idx], ...payload };
+                showToast('Modul berhasil diperbarui.');
+            } else {
+                cmsData.modules.unshift({ id: 'mod-' + Date.now(), ...payload });
+                showToast('Modul baru berhasil ditambahkan.');
+            }
+            resetModuleForm(); saveCmsData(); renderAdminView();
+        }
+        function editAdminModule(id) {
+            const m = (cmsData.modules || []).find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('mod-edit-id').value = m.id;
+            document.getElementById('mod-title').value = m.title;
+            document.getElementById('mod-level').value = m.level;
+            document.getElementById('mod-link').value = m.link || '';
+            document.getElementById('mod-desc').value = m.desc;
+            document.getElementById('adm-mod-form-title').textContent = 'Edit Modul / Ebook';
+            document.getElementById('adm-mod-submit-btn').textContent = 'Simpan Perubahan';
+            document.getElementById('adm-mod-cancel-btn').classList.remove('hidden');
+        }
+        function resetModuleForm() {
+            document.getElementById('mod-edit-id').value = '';
+            document.getElementById('mod-title').value = '';
+            document.getElementById('mod-level').value = 'Calistung';
+            document.getElementById('mod-link').value = '';
+            document.getElementById('mod-desc').value = '';
+            document.getElementById('adm-mod-form-title').textContent = 'Tambah Modul / Ebook Gratis';
+            document.getElementById('adm-mod-submit-btn').textContent = 'Simpan Modul';
+            document.getElementById('adm-mod-cancel-btn').classList.add('hidden');
+        }
+        function deleteAdminItem(col, id) {
+            cmsData[col] = cmsData[col].filter(x => x.id !== id);
+            saveCmsData(); renderPublicView(); renderAdminView(); showToast('Data dihapus.');
+        }
+        function saveAdminSettings(e) {
+            e.preventDefault();
+            cmsData.brand.name = document.getElementById('set-brand').value.trim();
+            cmsData.brand.tagline = document.getElementById('set-tagline').value.trim();
+            cmsData.brand.waNumber = document.getElementById('set-wa').value.trim();
+            cmsData.brand.instagram = document.getElementById('set-ig').value.trim().replace(/^@/, '');
+            cmsData.brand.coverageAreas = document.getElementById('set-areas').value.split(',').map(s => s.trim()).filter(Boolean);
+            cmsData.brand.feeSplit = {
+                tutor: Number(document.getElementById('set-pct-tutor').value),
+                account: Number(document.getElementById('set-pct-acc').value),
+                ads: Number(document.getElementById('set-pct-ads').value),
+                dev: Number(document.getElementById('set-pct-dev').value)
+            };
+            cmsData.admin.username = document.getElementById('set-admin-user').value.trim();
+            const np = document.getElementById('set-admin-pass').value;
+            if (np) cmsData.admin.password = np;
+            saveCmsData(); renderPublicView(); renderAdminView(); showToast('Pengaturan wilayah & pembagian fee disimpan.');
+        }
+
+        // ---- KUITANSI ELEKTRONIK ----
+        function openReceiptModal(orderId) {
+            const o = cmsData.orders.find(x => x.id === orderId);
+            if (!o || o.status !== 'Lunas') return showToast('Kuitansi hanya tersedia untuk pembayaran Lunas.');
+            const b = cmsData.brand;
+            const tName = cmsData.tutors.find(t => t.id === o.tutorId)?.name || '-';
+            document.getElementById('receipt-content').dataset.orderId = o.id;
+            document.getElementById('receipt-content').innerHTML = `
+                <div class="flex justify-between items-start border-b border-dashed border-slate-300 pb-4">
+                    <div>
+                        <div class="font-heading font-extrabold text-lg text-slate-900">${b.name}</div>
+                        <div class="text-xs text-blue-600 font-semibold">${b.tagline}</div>
+                        <div class="text-[11px] text-slate-500 mt-1 max-w-[260px]">${b.address}</div>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs uppercase tracking-wider">LUNAS</span>
+                        <div class="text-xs font-mono font-bold text-slate-700 mt-2">${o.id}</div>
+                        <div class="text-[11px] text-slate-500">${o.date}</div>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <div class="flex justify-between"><span class="text-slate-500">Sudah diterima dari</span><strong class="text-slate-900">${o.parent}</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Nama Siswa</span><strong class="text-slate-900">${o.student}</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Jenjang</span><span class="font-semibold">${o.grade}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Paket Kelas</span><span class="font-semibold text-right max-w-[220px]">${o.items}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Tentor Pendamping</span><span class="font-semibold">${tName}</span></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex justify-between items-center">
+                    <span class="font-bold text-slate-700">Total Pembayaran</span>
+                    <span class="font-heading font-extrabold text-xl text-emerald-700">${formatRupiah(o.total)}</span>
+                </div>
+                <div class="text-[11px] text-slate-500 text-center pt-2">
+                    Bukti pembayaran elektronik ini sah dan diterbitkan oleh sistem resmi <strong>${b.name}</strong>.<br>
+                    WhatsApp Admin: ${b.waDisplay}
+                </div>
+            `;
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        }
+        function closeReceiptModal() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+        }
+        function printReceipt() {
+            const orderId = document.getElementById('receipt-content').dataset.orderId;
+            const o = cmsData.orders.find(x => x.id === orderId);
+            if (!o) return;
+            const b = cmsData.brand;
+            const tName = cmsData.tutors.find(t => t.id === o.tutorId)?.name || '-';
+
+            const win = window.open('', '', 'width=820,height=700');
+            win.document.write(`
+                <!DOCTYPE html>
+                <html lang="id">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Kuitansi ${o.id} - ${b.name}</title>
+                    <style>
+                        @page { size: A4 portrait; margin: 16mm; }
+                        * { box-sizing: border-box; }
+                        body {
+                            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                            background: #f1f5f9;
+                            color: #0f172a;
+                            margin: 0;
+                            padding: 24px;
+                            -webkit-print-color-adjust: exact !important;
+                            print-color-adjust: exact !important;
+                        }
+                        .receipt {
+                            max-width: 720px;
+                            margin: 0 auto;
+                            background: #ffffff;
+                            border: 1.5px solid #cbd5e1;
+                            border-radius: 14px;
+                            overflow: hidden;
+                            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+                        }
+                        .header {
+                            background: #0f172a;
+                            color: #ffffff;
+                            padding: 22px 28px;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            border-bottom: 4px solid #2563eb;
+                        }
+                        .brand-title { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; margin: 0; }
+                        .brand-tag { font-size: 12px; color: #93c5fd; margin: 3px 0 6px; font-weight: 600; }
+                        .brand-addr { font-size: 11px; color: #cbd5e1; max-width: 380px; line-height: 1.4; }
+                        .doc-meta { text-align: right; }
+                        .doc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #94a3b8; font-weight: 700; }
+                        .doc-no { font-size: 16px; font-weight: 800; font-family: monospace; margin: 4px 0; color: #ffffff; }
+                        .doc-date { font-size: 11px; color: #cbd5e1; }
+                        .body { padding: 24px 28px; }
+                        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+                        .info-table td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+                        .info-table td.label { width: 36%; color: #475569; font-weight: 600; background: #f8fafc; }
+                        .info-table td.value { color: #0f172a; font-weight: 700; }
+                        .total-box {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            background: #ecfdf5;
+                            border: 1.5px solid #6ee7b7;
+                            border-radius: 10px;
+                            padding: 14px 18px;
+                            margin-top: 10px;
+                        }
+                        .total-label { font-size: 13px; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.5px; }
+                        .total-amount { font-size: 22px; font-weight: 800; color: #047857; }
+                        .footer-row {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-end;
+                            margin-top: 28px;
+                            padding-top: 18px;
+                            border-top: 1px dashed #cbd5e1;
+                        }
+                        .note { font-size: 11px; color: #64748b; max-width: 340px; line-height: 1.5; }
+                        .signature { text-align: center; min-width: 190px; position: relative; }
+                        .stamp {
+                            display: inline-block;
+                            border: 2.5px solid #059669;
+                            color: #059669;
+                            font-size: 13px;
+                            font-weight: 800;
+                            letter-spacing: 2px;
+                            padding: 4px 14px;
+                            border-radius: 6px;
+                            transform: rotate(-8deg);
+                            margin-bottom: 10px;
+                            background: rgba(16, 185, 129, 0.08);
+                        }
+                        .sig-name { font-size: 13px; font-weight: 700; color: #0f172a; border-top: 1px solid #94a3b8; padding-top: 6px; margin-top: 6px; }
+                        .sig-role { font-size: 11px; color: #64748b; }
+                        @media print {
+                            body { background: #ffffff; padding: 0; }
+                            .receipt { box-shadow: none; border-color: #94a3b8; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="receipt">
+                        <div class="header">
+                            <div>
+                                <div class="brand-title">${b.name}</div>
+                                <div class="brand-tag">${b.tagline}</div>
+                                <div class="brand-addr">${b.address}<br>WhatsApp: ${b.waDisplay}</div>
+                            </div>
+                            <div class="doc-meta">
+                                <div class="doc-label">Kuitansi Pembayaran</div>
+                                <div class="doc-no">${o.id}</div>
+                                <div class="doc-date">Tanggal: ${o.date}</div>
+                            </div>
+                        </div>
+                        <div class="body">
+                            <table class="info-table">
+                                <tr>
+                                    <td class="label">Sudah Diterima Dari</td>
+                                    <td class="value">${o.parent}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Nama Siswa</td>
+                                    <td class="value">${o.student}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Jenjang Pendidikan</td>
+                                    <td class="value">${o.grade}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Paket Bimbingan Belajar</td>
+                                    <td class="value">${o.items}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Tentor Pendamping</td>
+                                    <td class="value">${tName}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Status Pembayaran</td>
+                                    <td class="value" style="color:#047857;">LUNAS</td>
+                                </tr>
+                            </table>
+
+                            <div class="total-box">
+                                <div class="total-label">Total Pembayaran</div>
+                                <div class="total-amount">${formatRupiah(o.total)}</div>
+                            </div>
+
+                            <div class="footer-row">
+                                <div class="note">
+                                    <strong>Catatan:</strong><br>
+                                    Kuitansi elektronik ini diterbitkan secara otomatis oleh sistem resmi <strong>${b.name}</strong> sebagai bukti pembayaran yang sah. Mohon disimpan dengan baik.
+                                </div>
+                                <div class="signature">
+                                    <div class="stamp">LUNAS</div>
+                                    <div class="sig-name">Admin ${b.name}</div>
+                                    <div class="sig-role">Penerima Pembayaran</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() { window.print(); window.close(); }, 300);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            win.document.close();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { loadCmsData(); renderPublicView(); });
+    </script>
+</body>
+</html>
