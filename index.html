@@ -236,7 +236,7 @@
                                 </div>
                                 <div class="bg-[#0F2A4A] rounded-2xl p-4 text-white shadow-md">
                                     <i class="fa-solid fa-trophy text-amber-300 text-base mb-1.5"></i>
-                                    <div class="font-heading text-2xl font-extrabold text-white">Maks 8</div>
+                                    <div id="stat-max-class" class="font-heading text-2xl font-extrabold text-white">Maks 8</div>
                                     <div class="text-[11px] text-slate-300 mt-0.5">Siswa per Kelas Kecil</div>
                                 </div>
                             </div>
@@ -483,8 +483,14 @@
     <section id="member-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-                <h2 class="font-heading text-2xl font-extrabold text-slate-900">Portal Member</h2>
-                <p id="member-welcome-text" class="text-sm text-slate-500"></p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="font-heading text-2xl font-extrabold text-slate-900">Portal Member</h2>
+                    <span id="member-google-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-300 text-slate-700 text-[11px] font-bold shadow-sm">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Terkoneksi Google
+                    </span>
+                </div>
+                <p id="member-welcome-text" class="text-sm text-slate-500 mt-0.5"></p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="showView('public')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">Beranda</button>
@@ -515,6 +521,10 @@
             <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Edit Profil, Kelas, Username & Password</h3>
             <form onsubmit="saveMemberProfile(event)" class="space-y-3.5">
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input id="mem-edit-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Email (opsional, boleh dikosongkan)</label>
+                    <input id="mem-edit-email" type="email" placeholder="contoh@email.com (opsional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenjang Kelas Pendidikan (ubah jika naik kelas)</label>
                     <select id="mem-edit-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
                         <option value="Calistung">Calistung (Baca Tulis Hitung)</option>
@@ -530,6 +540,11 @@
                     </select>
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">No. Telepon / WA</label><input id="mem-edit-wa" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kecamatan / Domisili Saat Ini</label>
+                    <select id="mem-edit-district" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                    <p class="text-[11px] text-slate-500 mt-1">Jika pindah rumah, perbarui kecamatan sesuai domisili terbaru. Pemesanan paket les tersedia jika wilayah tersebut termasuk area layanan Socia Academia.</p>
+                </div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap</label><input id="mem-edit-address" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">Username</label><input id="mem-edit-username" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru (kosongkan jika tetap)</label><input id="mem-edit-password" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
@@ -553,10 +568,6 @@
             </div>
         </div>
 
-        <div class="grid sm:grid-cols-3 gap-4 mb-6">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200">
-                <div class="text-xs font-semibold text-slate-500">Total Murid Bimbingan</div>
-                <div id="tutor-stat-students" class="font-heading text-2xl font-extrabold text-slate-900 mt-1">0</div>
         <div class="grid sm:grid-cols-2 gap-4 mb-6">
             <div class="bg-white p-5 rounded-2xl border border-slate-200">
                 <div class="text-xs font-semibold text-slate-500">Total Murid Bimbingan</div>
@@ -675,16 +686,16 @@
         <!-- TAB: MEMBERS -->
         <div id="atab-members" class="atab-panel hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
             <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Daftar Member Terdaftar (Riset Wilayah)</h3>
-            <p class="text-xs text-slate-500 mb-4">Member dari luar wilayah kerja tetap dapat mendaftar dan mengakses modul gratis, serta datanya tampil di sini untuk riset ekspansi area.</p>
-            <table class="w-full text-left text-xs sm:text-sm min-w-[600px]">
+            <p class="text-xs text-slate-500 mb-4">Member dari luar wilayah kerja tetap dapat mendaftar dan mengakses modul gratis. Admin juga dapat membantu mereset password member yang lupa.</p>
+            <table class="w-full text-left text-xs sm:text-sm min-w-[700px]">
                 <thead>
                     <tr class="border-b border-slate-200 text-slate-500">
                         <th class="py-2 pr-3">Nama & Telepon</th>
-                        <th class="py-2 pr-3">Username</th>
+                        <th class="py-2 pr-3">Username & Email</th>
                         <th class="py-2 pr-3">Jenjang Kelas</th>
                         <th class="py-2 pr-3">Wilayah</th>
                         <th class="py-2 pr-3">Alamat Lengkap</th>
-                        <th class="py-2 text-right">Hapus</th>
+                        <th class="py-2 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="adm-members-tbody" class="divide-y divide-slate-100"></tbody>
@@ -772,9 +783,17 @@
                     <div><label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Admin (628...)</label><input id="set-wa" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
                     <div><label class="block text-xs font-semibold text-slate-600 mb-1">Instagram (tanpa @)</label><input id="set-ig" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
                 </div>
+                <div class="pt-3 border-t border-slate-100">
+                    <div class="text-xs font-bold text-slate-700 mb-2">Statistik yang Ditampilkan di Halaman Depan</div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah Alumni Lulus Favorit</label><input id="set-alumni-count" type="number" min="0" step="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="1250"><p class="text-[11px] text-slate-400 mt-1">Contoh: 1250 akan ditampilkan sebagai 1.250+.</p></div>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Maksimal Siswa per Kelas</label><input id="set-max-class" type="number" min="1" step="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="8"></div>
+                    </div>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Wilayah Kerja (pisahkan dengan koma)</label>
                     <input id="set-areas" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="Galur, Lendah, Srandakan">
+                    <p class="text-[11px] text-slate-400 mt-1">Pisahkan setiap kecamatan/wilayah dengan koma.</p>
                 </div>
                 <div class="pt-3 border-t border-slate-100">
                     <div class="text-xs font-bold text-slate-700 mb-2">Persentase Pembagian Fee (Total 100% dari harga setelah promo)</div>
@@ -846,14 +865,47 @@
                     <button id="auth-tab-login" type="button" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-lg bg-white shadow-sm text-xs font-bold text-slate-900">Masuk Member</button>
                     <button id="auth-tab-register" type="button" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-500">Daftar Member</button>
                 </div>
+
+                <!-- FORM LOGIN MEMBER -->
                 <form id="login-form" onsubmit="handleMemberLogin(event)" class="space-y-3.5">
-                    <input id="login-username" type="text" required placeholder="Username Member" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <input id="login-password" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">Masuk sebagai Member</button>
-                    <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl">Demo Member: user <code>budi</code> / pass <code>123</code></div>
+                    <input id="login-username" type="text" required placeholder="Username atau Alamat Email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+                    <input id="login-password" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+                    <div class="flex justify-end">
+                        <button type="button" onclick="openForgotModal()" class="text-xs font-bold text-blue-600 hover:underline">
+                            Lupa username atau password?
+                        </button>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">Masuk sebagai Member</button>
+                    
+                    <div class="flex items-center gap-3 py-1">
+                        <div class="h-px bg-slate-200 flex-1"></div>
+                        <span class="text-[11px] font-semibold text-slate-400">atau</span>
+                        <div class="h-px bg-slate-200 flex-1"></div>
+                    </div>
+
+                    <button type="button" onclick="openGoogleAuthModal('login')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center gap-2.5 shadow-sm transition">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Masuk dengan Google
+                    </button>
+
+                    <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl">Demo Member: user <code>budi</code> atau email <code>budi@example.com</code> / pass <code>123</code></div>
                 </form>
+
+                <!-- FORM DAFTAR MEMBER -->
                 <form id="register-form" onsubmit="handleMemberRegister(event)" class="hidden space-y-3">
+                    <button type="button" onclick="openGoogleAuthModal('register')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center gap-2.5 shadow-sm transition">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                        Daftar Cepat dengan Google
+                    </button>
+
+                    <div class="flex items-center gap-3 py-0.5">
+                        <div class="h-px bg-slate-200 flex-1"></div>
+                        <span class="text-[11px] font-semibold text-slate-400">atau isi formulir manual</span>
+                        <div class="h-px bg-slate-200 flex-1"></div>
+                    </div>
+
                     <input id="reg-acc-name" type="text" required placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="reg-acc-email" type="email" placeholder="Alamat Email (opsional, boleh dikosongkan)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     <input id="reg-acc-wa" type="tel" required placeholder="Nomor Telepon / WA (08...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     <select id="reg-acc-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
                         <option value="">-- Pilih Jenjang Kelas --</option>
@@ -878,8 +930,110 @@
                     <input id="reg-acc-address" type="text" required placeholder="Alamat Lengkap (Dusun, RT/RW, Desa)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     <input id="reg-acc-user" type="text" required placeholder="Buat Username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     <input id="reg-acc-pass" type="password" required placeholder="Buat Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Daftar Member Sekarang</button>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Daftar Member Sekarang</button>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONEKSI GOOGLE (SIMULASI LOGIN / DAFTAR CEPAT) -->
+    <div id="google-auth-modal" class="hidden fixed inset-0 z-[55] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <h3 class="font-heading font-bold text-base text-slate-900">Pilih Akun Google</h3>
+                </div>
+                <button onclick="closeGoogleAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs text-slate-500">Pilih akun untuk langsung masuk ke <strong>SOCIA ACADEMIA</strong> atau masukkan akun Google Anda:</p>
+                
+                <!-- Pilihan Cepat Akun Demo -->
+                <button type="button" onclick="completeGoogleAuth('Budi Santoso', 'budi@example.com')" class="w-full p-3 rounded-2xl border border-slate-200 hover:bg-slate-50 flex items-center gap-3 text-left transition">
+                    <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shrink-0">B</div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-slate-900 truncate">Budi Santoso</div>
+                        <div class="text-[11px] text-slate-500 truncate">budi@example.com</div>
+                    </div>
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <div class="h-px bg-slate-200 flex-1"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">atau gunakan email lain</span>
+                    <div class="h-px bg-slate-200 flex-1"></div>
+                </div>
+
+                <form onsubmit="handleCustomGoogleAuth(event)" class="space-y-3">
+                    <input id="google-input-name" type="text" required placeholder="Nama Lengkap Akun Google" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="google-input-email" type="email" required placeholder="nama@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">Lanjutkan dengan Google</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LUPA USERNAME / PASSWORD -->
+    <div id="forgot-modal" class="hidden fixed inset-0 z-[55] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+                <h3 class="font-heading font-bold text-base">Lupa Username / Password</h3>
+                <button onclick="closeForgotModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-600">Pilih metode pemulihan akun Member Anda di bawah ini:</p>
+                
+                <!-- Pilihan Metode Tab -->
+                <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                    <button type="button" id="forgot-tab-email" onclick="switchForgotTab('email')" class="py-2 rounded-lg bg-white shadow-sm text-[11px] font-bold text-slate-900 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-envelope text-blue-600"></i> Email
+                    </button>
+                    <button type="button" id="forgot-tab-wa" onclick="switchForgotTab('wa')" class="py-2 rounded-lg text-[11px] font-bold text-slate-500 flex items-center justify-center gap-1">
+                        <i class="fa-brands fa-whatsapp text-emerald-600"></i> WA
+                    </button>
+                    <button type="button" id="forgot-tab-admin" onclick="switchForgotTab('admin')" class="py-2 rounded-lg text-[11px] font-bold text-slate-500 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-headset text-amber-600"></i> Admin
+                    </button>
+                </div>
+
+                <!-- Panel 1: Via Email -->
+                <form id="forgot-panel-email" onsubmit="handleForgotEmail(event)" class="space-y-3">
+                    <div class="text-xs text-slate-600 bg-blue-50 border border-blue-100 p-3 rounded-xl">
+                        Masukkan <strong>alamat email</strong> atau <strong>username</strong> terdaftar untuk menerima tautan reset password & pengingat username.
+                    </div>
+                    <input id="forgot-email-input" type="text" required placeholder="Email atau Username terdaftar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Kirim Tautan Reset ke Email</button>
+                    <div id="forgot-email-result" class="hidden text-xs p-3 rounded-xl"></div>
+                </form>
+
+                <!-- Panel 2: Via WhatsApp -->
+                <form id="forgot-panel-wa" onsubmit="handleForgotWa(event)" class="hidden space-y-3">
+                    <div class="text-xs text-slate-600 bg-emerald-50 border border-emerald-100 p-3 rounded-xl">
+                        Masukkan <strong>nomor WhatsApp</strong> atau <strong>username</strong> terdaftar untuk menampilkan pengingat akun & konfirmasi reset lewat WhatsApp.
+                    </div>
+                    <input id="forgot-wa-input" type="text" required placeholder="No. WA (08...) atau Username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Lanjutkan via WhatsApp
+                    </button>
+                    <div id="forgot-wa-result" class="hidden text-xs p-3 rounded-xl space-y-2"></div>
+                </form>
+
+                <!-- Panel 3: Minta Tolong Admin -->
+                <div id="forgot-panel-admin" class="hidden space-y-3">
+                    <div class="text-xs text-slate-700 bg-amber-50 border border-amber-200 p-3.5 rounded-xl leading-relaxed">
+                        <strong>Lupa email, username, sekaligus password?</strong><br>
+                        Jangan khawatir! Tim Admin <strong>SOCIA ACADEMIA</strong> siap membantu menggantikan password akun Anda secara langsung melalui WhatsApp resmi.
+                    </div>
+                    <button type="button" onclick="openAdminResetWa()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> Hubungi Admin untuk Reset Akun
+                    </button>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 text-center">
+                    <button type="button" onclick="closeForgotModal();openAuthModal('login')" class="text-xs font-bold text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke halaman Masuk Member
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -895,7 +1049,7 @@
                 <input id="tutor-login-user" type="text" required placeholder="Username Tentor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 <input id="tutor-login-pass" type="password" required placeholder="Password Tentor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Masuk ke Portal Tentor</button>
-                <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl">Demo Tentor: user <code>rina</code> / pass <code>tentor123</code> (Akun hanya dibuat oleh Admin)</div>
+                <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl">Demo Tentor: user <code>rina</code> / pass <code>123</code> (Akun hanya dibuat oleh Admin)</div>
             </form>
         </div>
     </div>
@@ -917,7 +1071,7 @@
     </div>
 
     <!-- TOAST -->
-    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl text-center max-w-[90vw]"></div>
 
     <!-- MODAL PEMBACA EBOOK / MODUL GRATIS -->
     <div id="module-reader-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -979,6 +1133,8 @@
                 address: 'RT.46/RW.23, Sawahan, Banaran, Kec. Galur, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta 55661',
                 hours: 'Senin - Sabtu, 08.00 - 19.00 WIB',
                 coverageAreas: ['Galur', 'Lendah', 'Srandakan'],
+                alumniCount: 1250,
+                maxClassSize: 8,
                 feeSplit: { tutor: 70, account: 5, ads: 5, dev: 20 }
             },
             admin: { username: 'admin', password: 'mitra2026' },
@@ -987,7 +1143,7 @@
                 { id: 'tut-2', name: 'Kak Dimas', subject: 'SMP (Matematika & IPA)', username: 'dimas', password: '123' }
             ],
             members: [
-                { id: 'mem-1', name: 'Budi Santoso', wa: '081299887766', level: 'Kelas 4 SD', district: 'Galur', address: 'Sawahan, Banaran, Galur', username: 'budi', password: '123' }
+                { id: 'mem-1', name: 'Budi Santoso', email: 'budi@example.com', wa: '081299887766', level: 'Kelas 4 SD', district: 'Galur', address: 'Sawahan, Banaran, Galur', username: 'budi', password: '123', authProvider: 'local' }
             ],
             programs: [
                 { id: 'prog-1', name: 'Paket Calistung (Baca Tulis Hitung)', level: 'Calistung', price: 300000, promoPrice: 250000, unit: '/ bulan (12x pertemuan)', badge: 'Favorit', desc: 'Melatih kelancaran membaca, menulis rapi, dan berhitung dasar.' },
@@ -1260,13 +1416,24 @@
             const el = document.getElementById('toast');
             el.textContent = msg;
             el.classList.remove('hidden');
-            setTimeout(() => el.classList.add('hidden'), 3000);
+            setTimeout(() => el.classList.add('hidden'), 3200);
         }
         function loadCmsData() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 cmsData = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DATA));
                 if (!cmsData.modules) cmsData.modules = JSON.parse(JSON.stringify(DEFAULT_DATA.modules));
+                if (!cmsData.brand) cmsData.brand = JSON.parse(JSON.stringify(DEFAULT_DATA.brand));
+                if (cmsData.brand.alumniCount === undefined) cmsData.brand.alumniCount = DEFAULT_DATA.brand.alumniCount;
+                if (cmsData.brand.maxClassSize === undefined) cmsData.brand.maxClassSize = DEFAULT_DATA.brand.maxClassSize;
+                if (!Array.isArray(cmsData.brand.coverageAreas)) cmsData.brand.coverageAreas = [...DEFAULT_DATA.brand.coverageAreas];
+                if (Array.isArray(cmsData.members)) {
+                    cmsData.members.forEach(m => {
+                        if (m.username === 'budi' && !m.email) m.email = 'budi@example.com';
+                        if (m.email === undefined) m.email = '';
+                        if (!m.authProvider) m.authProvider = 'local';
+                    });
+                }
             } catch (e) { cmsData = JSON.parse(JSON.stringify(DEFAULT_DATA)); }
         }
         const saveCmsData = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
@@ -1309,7 +1476,9 @@
             document.getElementById('contact-address').textContent = b.address;
             document.getElementById('contact-wa-display').textContent = b.waDisplay;
             document.getElementById('contact-hours').textContent = b.hours;
-            document.getElementById('hero-coverage-text').textContent = b.coverageAreas.join(', ');
+            document.getElementById('hero-coverage-text').textContent = (b.coverageAreas || []).join(', ');
+            document.getElementById('stat-1-val').textContent = Number(b.alumniCount || 0).toLocaleString('id-ID') + '+';
+            document.getElementById('stat-max-class').textContent = 'Maks ' + (b.maxClassSize || 8);
             const ig = (b.instagram || 'socia.academy').replace(/^@/, '');
             document.getElementById('contact-ig-display').textContent = '@' + ig;
             document.getElementById('contact-ig-link').href = 'https://instagram.com/' + ig;
@@ -1378,6 +1547,20 @@
         }
 
         // ---- CART (MEMBER ONLY) ----
+        function getMemberDistrictOptions(selectedValue = '') {
+            const areas = (cmsData.brand.coverageAreas || []).filter(Boolean);
+            const options = areas.map(area => `<option value="${area}" ${selectedValue.toLowerCase() === area.toLowerCase() ? 'selected' : ''}>Kec. ${area}</option>`);
+            options.push(`<option value="Luar Wilayah" ${selectedValue === 'Luar Wilayah' || (!areas.some(a => a.toLowerCase() === selectedValue.toLowerCase()) && !!selectedValue) ? 'selected' : ''}>Luar wilayah layanan</option>`);
+            return options.join('');
+        }
+        function refreshMemberDistrictField(selectedValue = '') {
+            const field = document.getElementById('mem-edit-district');
+            if (!field) return;
+            field.innerHTML = `<option value="">-- Pilih Kecamatan --</option>` + getMemberDistrictOptions(selectedValue);
+            field.value = selectedValue && [...field.options].some(o => o.value.toLowerCase() === selectedValue.toLowerCase())
+                ? [...field.options].find(o => o.value.toLowerCase() === selectedValue.toLowerCase()).value
+                : (selectedValue ? 'Luar Wilayah' : '');
+        }
         function isMemberInCoverage() {
             if (!currentUser || currentUser.role !== 'member') return false;
             const mem = cmsData.members.find(m => m.id === currentUser.id);
@@ -1469,7 +1652,7 @@
             window.open(`https://wa.me/${cmsData.brand.waNumber}?text=${encodeURIComponent('Halo Admin ' + cmsData.brand.name + ', saya ingin konsultasi program les.')}`, '_blank');
         }
 
-        // ---- AUTH MODALS ----
+        // ---- AUTH MODALS (MEMBER, GOOGLE & LUPA AKUN) ----
         function openAuthModal(mode = 'login') { document.getElementById('auth-modal').classList.remove('hidden'); switchAuthMode(mode); }
         function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
         function switchAuthMode(mode) {
@@ -1481,10 +1664,13 @@
         }
         function handleMemberLogin(e) {
             e.preventDefault();
-            const u = document.getElementById('login-username').value.trim();
+            const identifier = document.getElementById('login-username').value.trim().toLowerCase();
             const p = document.getElementById('login-password').value;
-            const mem = cmsData.members.find(m => m.username === u && m.password === p);
-            if (!mem) return showToast('Username atau password Member salah.');
+            const mem = cmsData.members.find(m =>
+                ((m.username || '').toLowerCase() === identifier || (m.email && m.email.toLowerCase() === identifier)) &&
+                m.password === p
+            );
+            if (!mem) return showToast('Username/email atau password Member salah.');
             currentUser = { role: 'member', id: mem.id };
             closeAuthModal(); updateAuthNav(); renderProgramsGrid(); showView('member');
         }
@@ -1492,19 +1678,23 @@
             e.preventDefault();
             const district = document.getElementById('reg-acc-district').value;
             const level = document.getElementById('reg-acc-level').value;
+            const email = (document.getElementById('reg-acc-email')?.value || '').trim().toLowerCase();
             const allowed = cmsData.brand.coverageAreas.map(a => a.toLowerCase());
             const inCoverage = allowed.includes(district.toLowerCase());
             const username = document.getElementById('reg-acc-user').value.trim();
-            if (cmsData.members.some(m => m.username === username)) return showToast('Username sudah dipakai.');
+            if (cmsData.members.some(m => m.username.toLowerCase() === username.toLowerCase())) return showToast('Username sudah dipakai.');
+            if (email && cmsData.members.some(m => m.email && m.email.toLowerCase() === email)) return showToast('Alamat email sudah terdaftar.');
             const mem = {
                 id: 'mem-' + Date.now(),
                 name: document.getElementById('reg-acc-name').value.trim(),
+                email,
                 wa: document.getElementById('reg-acc-wa').value.trim(),
                 level: level || 'SD',
                 district,
                 address: document.getElementById('reg-acc-address').value.trim(),
                 username,
-                password: document.getElementById('reg-acc-pass').value
+                password: document.getElementById('reg-acc-pass').value,
+                authProvider: 'local'
             };
             cmsData.members.push(mem); saveCmsData();
             currentUser = { role: 'member', id: mem.id };
@@ -1514,6 +1704,124 @@
             } else {
                 showToast('Akun Member berhasil dibuat! Nikmati modul belajar gratis kami di tab Modul & Ebook Gratis.');
             }
+        }
+
+        // Google Quick Login / Register
+        function openGoogleAuthModal() {
+            document.getElementById('google-auth-modal').classList.remove('hidden');
+        }
+        function closeGoogleAuthModal() {
+            document.getElementById('google-auth-modal').classList.add('hidden');
+        }
+        function handleCustomGoogleAuth(e) {
+            e.preventDefault();
+            const name = document.getElementById('google-input-name').value.trim();
+            const email = document.getElementById('google-input-email').value.trim().toLowerCase();
+            if (!name || !email) return;
+            completeGoogleAuth(name, email);
+            e.target.reset();
+        }
+        function completeGoogleAuth(name, email) {
+            const normalizedEmail = email.trim().toLowerCase();
+            let mem = cmsData.members.find(m => m.email && m.email.toLowerCase() === normalizedEmail);
+            if (!mem) {
+                const baseUser = normalizedEmail.split('@')[0].replace(/[^a-z0-9]/g, '') || 'member';
+                let username = baseUser;
+                let counter = 1;
+                while (cmsData.members.some(m => m.username.toLowerCase() === username.toLowerCase())) {
+                    username = baseUser + counter++;
+                }
+                mem = {
+                    id: 'mem-' + Date.now(),
+                    name,
+                    email: normalizedEmail,
+                    wa: '',
+                    level: 'Kelas 4 SD',
+                    district: 'Galur',
+                    address: 'Silakan lengkapi alamat di tab Edit Akun',
+                    username,
+                    password: 'google-' + Math.random().toString(36).slice(2, 8),
+                    authProvider: 'google'
+                };
+                cmsData.members.push(mem);
+                saveCmsData();
+                showToast(`Akun Member baru berhasil dibuat & terkoneksi Google (${normalizedEmail})!`);
+            } else {
+                mem.authProvider = 'google';
+                saveCmsData();
+                showToast(`Berhasil masuk sebagai ${mem.name} dengan Google!`);
+            }
+            currentUser = { role: 'member', id: mem.id };
+            closeGoogleAuthModal();
+            closeAuthModal();
+            updateAuthNav();
+            renderProgramsGrid();
+            showView('member');
+        }
+
+        // Lupa Username / Password Modal
+        function openForgotModal() {
+            closeAuthModal();
+            document.getElementById('forgot-modal').classList.remove('hidden');
+            switchForgotTab('email');
+            document.getElementById('forgot-email-result').classList.add('hidden');
+            document.getElementById('forgot-wa-result').classList.add('hidden');
+        }
+        function closeForgotModal() {
+            document.getElementById('forgot-modal').classList.add('hidden');
+        }
+        function switchForgotTab(tab) {
+            ['email', 'wa', 'admin'].forEach(t => {
+                document.getElementById('forgot-panel-' + t).classList.toggle('hidden', t !== tab);
+                document.getElementById('forgot-tab-' + t).className = t === tab
+                    ? 'py-2 rounded-lg bg-white shadow-sm text-[11px] font-bold text-slate-900 flex items-center justify-center gap-1'
+                    : 'py-2 rounded-lg text-[11px] font-bold text-slate-500 flex items-center justify-center gap-1';
+            });
+        }
+        function handleForgotEmail(e) {
+            e.preventDefault();
+            const q = document.getElementById('forgot-email-input').value.trim().toLowerCase();
+            const res = document.getElementById('forgot-email-result');
+            const mem = cmsData.members.find(m =>
+                (m.email && m.email.toLowerCase() === q) || (m.username || '').toLowerCase() === q
+            );
+            res.classList.remove('hidden');
+            if (!mem) {
+                res.className = 'text-xs p-3 rounded-xl bg-red-50 border border-red-200 text-red-700';
+                res.innerHTML = 'Akun tidak ditemukan. Periksa kembali email/username Anda atau pilih tab <strong>Admin</strong> untuk bantuan.';
+                return;
+            }
+            if (!mem.email) {
+                res.className = 'text-xs p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 space-y-1.5';
+                res.innerHTML = `<div>Akun dengan username <strong>${mem.username}</strong> belum memiliki alamat email terdaftar.</div><div>Silakan gunakan tab <strong>WA</strong> atau <strong>Admin</strong> untuk mereset password Anda.</div>`;
+                return;
+            }
+            res.className = 'text-xs p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 space-y-1';
+            res.innerHTML = `<div><i class="fa-solid fa-circle-check mr-1"></i> Tautan reset password & pengingat username (<strong>${mem.username}</strong>) telah dikirim (simulasi) ke <strong>${mem.email}</strong>.</div><div class="text-[11px] text-emerald-700">Silakan cek kotak masuk atau folder spam email Anda.</div>`;
+        }
+        function handleForgotWa(e) {
+            e.preventDefault();
+            const q = document.getElementById('forgot-wa-input').value.trim();
+            const ql = q.toLowerCase();
+            const res = document.getElementById('forgot-wa-result');
+            const mem = cmsData.members.find(m =>
+                (m.wa && m.wa.replace(/\D/g, '') === q.replace(/\D/g, '') && q.replace(/\D/g, '').length > 5) ||
+                (m.username || '').toLowerCase() === ql
+            );
+            res.classList.remove('hidden');
+            const msgText = mem
+                ? `Halo Admin ${cmsData.brand.name}, saya lupa password akun Member saya. Nama: *${mem.name}*, Username: *${mem.username}*, No. WA: *${mem.wa || q}*. Mohon bantu reset password saya.`
+                : `Halo Admin ${cmsData.brand.name}, saya lupa username/password akun Member dengan data: *${q}*. Mohon bantuannya.`;
+            const waUrl = `https://wa.me/${cmsData.brand.waNumber}?text=${encodeURIComponent(msgText)}`;
+            res.className = 'text-xs p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 space-y-2';
+            res.innerHTML = mem
+                ? `<div>Akun ditemukan! Username Anda adalah <strong>${mem.username}</strong>.</div><a href="${waUrl}" target="_blank" class="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-emerald-600 text-white font-bold">Konfirmasi Reset via WhatsApp <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>`
+                : `<div>Data belum cocok secara otomatis, tetapi Anda tetap bisa meminta bantuan lewat WhatsApp Admin.</div><a href="${waUrl}" target="_blank" class="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-emerald-600 text-white font-bold">Kirim Pesan ke WhatsApp Admin <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>`;
+            window.open(waUrl, '_blank');
+        }
+        function openAdminResetWa() {
+            const msg = `Halo Admin ${cmsData.brand.name}, saya lupa username/password akun Member saya. Mohon bantuan untuk mereset atau mengubah password akun saya. Terima kasih.`;
+            window.open(`https://wa.me/${cmsData.brand.waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         function openTutorAuthModal() { document.getElementById('tutor-auth-modal').classList.remove('hidden'); }
@@ -1551,11 +1859,16 @@
             const mem = cmsData.members.find(m => m.id === currentUser?.id);
             if (!mem) return;
             const lvl = mem.level || 'SD';
+            const gBadge = document.getElementById('member-google-badge');
+            if (gBadge) gBadge.classList.toggle('hidden', mem.authProvider !== 'google');
             document.getElementById('member-welcome-text').textContent = `${mem.name} • Jenjang ${lvl} • Kec. ${mem.district}`;
             document.getElementById('mem-edit-name').value = mem.name;
+            const emailEl = document.getElementById('mem-edit-email');
+            if (emailEl) emailEl.value = mem.email || '';
             document.getElementById('mem-edit-level').value = lvl;
-            document.getElementById('mem-edit-wa').value = mem.wa;
-            document.getElementById('mem-edit-address').value = mem.address;
+            document.getElementById('mem-edit-wa').value = mem.wa || '';
+            refreshMemberDistrictField(mem.district || '');
+            document.getElementById('mem-edit-address').value = mem.address || '';
             document.getElementById('mem-edit-username').value = mem.username;
             const orders = cmsData.orders.filter(o => o.memberId === mem.id);
             document.getElementById('member-orders-list').innerHTML = orders.length ? orders.map(o => {
@@ -1663,14 +1976,20 @@
         function saveMemberProfile(e) {
             e.preventDefault();
             const mem = cmsData.members.find(m => m.id === currentUser?.id);
+            const newEmail = (document.getElementById('mem-edit-email')?.value || '').trim().toLowerCase();
+            if (newEmail && cmsData.members.some(m => m.id !== mem.id && m.email && m.email.toLowerCase() === newEmail)) {
+                return showToast('Alamat email tersebut sudah digunakan akun lain.');
+            }
             mem.name = document.getElementById('mem-edit-name').value.trim();
+            mem.email = newEmail;
             mem.level = document.getElementById('mem-edit-level').value;
             mem.wa = document.getElementById('mem-edit-wa').value.trim();
+            mem.district = document.getElementById('mem-edit-district').value;
             mem.address = document.getElementById('mem-edit-address').value.trim();
             mem.username = document.getElementById('mem-edit-username').value.trim();
             const np = document.getElementById('mem-edit-password').value;
             if (np) mem.password = np;
-            saveCmsData(); renderMemberView(); showToast('Profil & jenjang kelas Member diperbarui.');
+            saveCmsData(); renderMemberView(); showToast(isMemberInCoverage() ? 'Profil diperbarui. Wilayah Anda termasuk area layanan; Anda dapat memesan paket les.' : 'Profil diperbarui. Wilayah Anda di luar area layanan, sehingga pemesanan paket belum tersedia.');
         }
 
         // ---- TENTOR PORTAL ----
@@ -1772,8 +2091,11 @@
                 const levelOpts = ['Calistung', 'Kelas 1 SD', 'Kelas 2 SD', 'Kelas 3 SD', 'Kelas 4 SD', 'Kelas 5 SD', 'Kelas 6 SD', 'Kelas 7 SMP', 'Kelas 8 SMP', 'Kelas 9 SMP'];
                 return `
                 <tr>
-                    <td class="py-3 pr-3"><strong>${m.name}</strong><div class="text-xs text-slate-500">${m.wa}</div></td>
-                    <td class="py-3 pr-3">${m.username}</td>
+                    <td class="py-3 pr-3"><strong>${m.name}</strong><div class="text-xs text-slate-500">${m.wa || '-'}</div></td>
+                    <td class="py-3 pr-3">
+                        <div class="font-semibold text-slate-800">${m.username}</div>
+                        ${m.email ? `<div class="text-[11px] text-blue-600">${m.email}</div>` : '<div class="text-[11px] text-slate-400 italic">Tanpa email</div>'}
+                    </td>
                     <td class="py-3 pr-3">
                         <select onchange="updateMemberLevel('${m.id}', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
                             ${levelOpts.map(opt => `<option value="${opt}" ${mLvl === opt ? 'selected' : ''}>${opt}</option>`).join('')}
@@ -1781,7 +2103,10 @@
                     </td>
                     <td class="py-3 pr-3"><span class="px-2 py-0.5 rounded ${inCov ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} text-xs font-bold">${m.district}${inCov ? '' : ' (Luar Area)'}</span></td>
                     <td class="py-3 pr-3 text-xs">${m.address}</td>
-                    <td class="py-3 text-right"><button onclick="deleteAdminItem('members','${m.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></td>
+                    <td class="py-3 text-right whitespace-nowrap space-x-1.5">
+                        <button onclick="adminResetMemberPass('${m.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[11px] font-bold" title="Reset Password Member">Reset Pass</button>
+                        <button onclick="deleteAdminItem('members','${m.id}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600" title="Hapus"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </td>
                 </tr>`;
             }).join('');
 
@@ -1819,6 +2144,8 @@
             document.getElementById('set-wa').value = cmsData.brand.waNumber;
             document.getElementById('set-ig').value = cmsData.brand.instagram || '';
             document.getElementById('set-areas').value = cmsData.brand.coverageAreas.join(', ');
+            document.getElementById('set-alumni-count').value = cmsData.brand.alumniCount ?? 1250;
+            document.getElementById('set-max-class').value = cmsData.brand.maxClassSize ?? 8;
             document.getElementById('set-pct-tutor').value = fs.tutor;
             document.getElementById('set-pct-acc').value = fs.account;
             document.getElementById('set-pct-ads').value = fs.ads;
@@ -1826,6 +2153,14 @@
             document.getElementById('set-admin-user').value = cmsData.admin.username;
         }
 
+        function adminResetMemberPass(memberId) {
+            const mem = cmsData.members.find(m => m.id === memberId);
+            if (!mem) return;
+            const tempPass = 'socia' + Math.floor(1000 + Math.random() * 9000);
+            mem.password = tempPass;
+            saveCmsData();
+            showToast(`Password "${mem.username}" berhasil direset ke: ${tempPass}`);
+        }
         function assignOrderTutor(orderId, tutorId) {
             const ord = cmsData.orders.find(o => o.id === orderId);
             if (ord) { ord.tutorId = tutorId; saveCmsData(); showToast('Tentor ditugaskan.'); }
@@ -1942,6 +2277,8 @@
             cmsData.brand.waNumber = document.getElementById('set-wa').value.trim();
             cmsData.brand.instagram = document.getElementById('set-ig').value.trim().replace(/^@/, '');
             cmsData.brand.coverageAreas = document.getElementById('set-areas').value.split(',').map(s => s.trim()).filter(Boolean);
+            cmsData.brand.alumniCount = Math.max(0, parseInt(document.getElementById('set-alumni-count').value, 10) || 0);
+            cmsData.brand.maxClassSize = Math.max(1, parseInt(document.getElementById('set-max-class').value, 10) || 1);
             cmsData.brand.feeSplit = {
                 tutor: Number(document.getElementById('set-pct-tutor').value),
                 account: Number(document.getElementById('set-pct-acc').value),
@@ -1951,7 +2288,7 @@
             cmsData.admin.username = document.getElementById('set-admin-user').value.trim();
             const np = document.getElementById('set-admin-pass').value;
             if (np) cmsData.admin.password = np;
-            saveCmsData(); renderPublicView(); renderAdminView(); showToast('Pengaturan wilayah & pembagian fee disimpan.');
+            saveCmsData(); renderPublicView(); renderAdminView(); showToast('Statistik halaman depan, wilayah & pengaturan fee berhasil disimpan.');
         }
 
         // ---- KUITANSI ELEKTRONIK ----
