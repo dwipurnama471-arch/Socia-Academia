@@ -1483,6 +1483,60 @@
             } catch (e) { cmsData = JSON.parse(JSON.stringify(DEFAULT_DATA)); }
         }
         const saveCmsData = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
+        async function syncProgramsToSupabasePosts() {
+    if (typeof supabaseClient === 'undefined') return;
+    const { data, error } = await supabaseClient
+        .from('posts')
+        .select('id, title, content, category, is_published, created_at')
+        .eq('is_published', true)
+        .order('created_at', { ascending: false });
+
+    if (error || !Array.isArray(data) || data.length === 0) return;
+
+    cmsData.programs = data.map(row => {
+        let parsed = {};
+        try { parsed = JSON.parse(row.content || '{}'); } catch (_) {}
+        return {
+            id: row.id,
+            name: row.title || parsed.name || 'Program',
+            level: row.category || parsed.level || 'SD',
+            badge: parsed.badge || '',
+            desc: parsed.desc || '',
+            price: Number(parsed.price || 0),
+            promoPrice: Number(parsed.promoPrice || parsed.price || 0),
+            unit: parsed.unit || 'per paket'
+        };
+    });
+    saveCmsData();
+    renderProgramsGrid();
+}
+
+async function upsertProgramToSupabasePost(prog, authorUuid = null) {
+    if (typeof supabaseClient === 'undefined') return;
+    const payload = {
+        title: prog.name,
+        category: prog.level,
+        is_published: true,
+        content: JSON.stringify({
+            name: prog.name,
+            level: prog.level,
+            badge: prog.badge || '',
+            desc: prog.desc || '',
+            price: prog.price,
+            promoPrice: prog.promoPrice,
+            unit: prog.unit || ''
+        })
+    };
+    if (authorUuid) payload.author_id = authorUuid;
+
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(prog.id || ''));
+    if (isUuid) {
+        await supabaseClient.from('posts').update(payload).eq('id', prog.id);
+    } else {
+        const { data } = await supabaseClient.from('posts').insert(payload).select('id').single();
+        if (data?.id) prog.id = data.id;
+    }
+}
         function resetAllData() {
             cmsData = JSON.parse(JSON.stringify(DEFAULT_DATA));
             saveCmsData(); renderPublicView(); renderAdminView(); showToast('Data direset ke awal.');
@@ -2658,7 +2712,7 @@
             win.document.close();
         }
 
-        document.addEventListener('DOMContentLoaded', () => { loadCmsData(); renderPublicView(); });
+        document.addEventListener('DOMContentLoaded', () => { loadCmsData(); renderPublicView(); syncProgramsToSupabasePosts(); });
     </script>
 </body>
 </html>
