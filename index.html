@@ -1711,10 +1711,45 @@
             document.getElementById('auth-tab-login').className = isL ? 'flex-1 py-2 rounded-lg bg-white shadow-sm text-xs font-bold text-slate-900' : 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-500';
             document.getElementById('auth-tab-register').className = !isL ? 'flex-1 py-2 rounded-lg bg-white shadow-sm text-xs font-bold text-slate-900' : 'flex-1 py-2 rounded-lg text-xs font-bold text-slate-500';
         }
-        function handleMemberLogin(e) {
+        async function handleMemberLogin(e) {
             e.preventDefault();
             const identifier = document.getElementById('login-username').value.trim().toLowerCase();
             const p = document.getElementById('login-password').value;
+
+            // 1. Coba login ke Supabase jika user memasukkan email
+            if (identifier.includes('@') && typeof supabaseClient !== 'undefined') {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email: identifier,
+                    password: p
+                });
+                if (!error && data?.user) {
+                    const userMeta = data.user.user_metadata || {};
+                    let mem = cmsData.members.find(m =>
+                        (m.email && m.email.toLowerCase() === identifier) || m.id === data.user.id
+                    );
+                    if (!mem) {
+                        mem = {
+                            id: data.user.id,
+                            name: userMeta.full_name || identifier.split('@')[0],
+                            email: identifier,
+                            wa: userMeta.wa || '',
+                            level: userMeta.level || 'SD',
+                            district: userMeta.district || 'Galur',
+                            address: userMeta.address || '',
+                            username: userMeta.username || identifier.split('@')[0],
+                            password: p,
+                            authProvider: 'supabase'
+                        };
+                        cmsData.members.push(mem);
+                        saveCmsData();
+                    }
+                    currentUser = { role: 'member', id: mem.id };
+                    closeAuthModal(); updateAuthNav(); renderProgramsGrid(); showView('member');
+                    return;
+                }
+            }
+
+            // 2. Fallback: cek data lokal (untuk login pakai username lama)
             const mem = cmsData.members.find(m =>
                 ((m.username || '').toLowerCase() === identifier || (m.email && m.email.toLowerCase() === identifier)) &&
                 m.password === p
@@ -1723,37 +1758,75 @@
             currentUser = { role: 'member', id: mem.id };
             closeAuthModal(); updateAuthNav(); renderProgramsGrid(); showView('member');
         }
-        function handleMemberRegister(e) {
+
+        async function handleMemberRegister(e) {
             e.preventDefault();
             const district = document.getElementById('reg-acc-district').value.trim();
             const level = document.getElementById('reg-acc-level').value;
             const email = (document.getElementById('reg-acc-email')?.value || '').trim().toLowerCase();
-            const inCoverage = isDistrictInCoverage(district);
+            const name = document.getElementById('reg-acc-name').value.trim();
+            const wa = document.getElementById('reg-acc-wa').value.trim();
+            const address = document.getElementById('reg-acc-address').value.trim();
             const username = document.getElementById('reg-acc-user').value.trim();
+            const password = document.getElementById('reg-acc-pass').value;
+            const inCoverage = isDistrictInCoverage(district);
+
             if (cmsData.members.some(m => m.username.toLowerCase() === username.toLowerCase())) return showToast('Username sudah dipakai.');
             if (email && cmsData.members.some(m => m.email && m.email.toLowerCase() === email)) return showToast('Alamat email sudah terdaftar.');
+
+            if (!email) return showToast('Email wajib diisi agar akun tersimpan ke Supabase.');
+            if (password.length < 6) return showToast('Password minimal 6 karakter.');
+
+            // 1. Daftar akun ke Supabase Authentication
+            let newId = 'mem-' + Date.now();
+            if (typeof supabaseClient !== 'undefined') {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            full_name: name,
+                            username: username,
+                            wa: wa,
+                            level: level || 'SD',
+                            district: district,
+                            address: address
+                        }
+                    }
+                });
+                if (error) {
+                    return showToast('Gagal daftar ke Supabase: ' + error.message);
+                }
+                if (data?.user?.id) {
+                    newId = data.user.id;
+                }
+            } else {
+                return showToast('Koneksi Supabase belum termuat. Cek script CDN di <head>.');
+            }
+
+            // 2. Simpan juga ke state lokal agar Portal Member langsung terbuka
             const mem = {
-                id: 'mem-' + Date.now(),
-                name: document.getElementById('reg-acc-name').value.trim(),
+                id: newId,
+                name,
                 email,
-                wa: document.getElementById('reg-acc-wa').value.trim(),
+                wa,
                 level: level || 'SD',
                 district,
-                address: document.getElementById('reg-acc-address').value.trim(),
+                address,
                 username,
-                password: document.getElementById('reg-acc-pass').value,
-                authProvider: 'local'
+                password,
+                authProvider: 'supabase'
             };
             cmsData.members.push(mem); saveCmsData();
             currentUser = { role: 'member', id: mem.id };
             closeAuthModal(); updateAuthNav(); renderProgramsGrid(); showView('member');
             if (inCoverage) {
-                showToast('Pendaftaran Member berhasil! Anda dapat memesan kelas & mengakses modul gratis.');
+                showToast('Pendaftaran Member berhasil & tersimpan di Supabase! Anda dapat memesan kelas & mengakses modul gratis.');
             } else {
-                showToast('Akun Member berhasil dibuat! Nikmati modul belajar gratis kami di tab Modul & Ebook Gratis.');
+                showToast('Akun Member berhasil dibuat & tersimpan di Supabase! Nikmati modul belajar gratis kami.');
             }
         }
-
+       
         // Google Quick Login / Register
         function openGoogleAuthModal() {
             document.getElementById('google-auth-modal').classList.remove('hidden');
