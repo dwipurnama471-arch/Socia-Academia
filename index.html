@@ -1842,18 +1842,52 @@
             completeGoogleAuth(name, email);
             e.target.reset();
         }
-        function completeGoogleAuth(name, email) {
+        async function completeGoogleAuth(name, email) {
             const normalizedEmail = email.trim().toLowerCase();
+            if (!normalizedEmail) return showToast('Alamat email tidak boleh kosong.');
+
+            const baseUser = normalizedEmail.split('@')[0].replace(/[^a-z0-9]/g, '') || 'member';
+            let username = baseUser;
+            let counter = 1;
+            while (cmsData.members.some(m => (m.username || '').toLowerCase() === username.toLowerCase())) {
+                username = baseUser + counter++;
+            }
+
+            const tempPassword = 'sa-' + Math.random().toString(36).slice(2, 10) + 'A1!';
+            let newId = 'mem-' + Date.now();
+
+            if (typeof supabaseClient !== 'undefined') {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: normalizedEmail,
+                    password: tempPassword,
+                    options: {
+                        data: {
+                            full_name: name,
+                            username: username,
+                            wa: '',
+                            level: 'Kelas 4 SD',
+                            district: 'Galur',
+                            address: 'Silakan lengkapi alamat di tab Edit Akun'
+                        }
+                    }
+                });
+
+                if (error) {
+                    const msg = (error.message || '').toLowerCase();
+                    if (!msg.includes('already registered') && !msg.includes('already exists')) {
+                        return showToast('Gagal daftar ke Supabase: ' + error.message);
+                    }
+                } else if (data?.user?.id) {
+                    newId = data.user.id;
+                }
+            } else {
+                return showToast('Koneksi Supabase belum termuat. Cek script CDN di <head>.');
+            }
+
             let mem = cmsData.members.find(m => m.email && m.email.toLowerCase() === normalizedEmail);
             if (!mem) {
-                const baseUser = normalizedEmail.split('@')[0].replace(/[^a-z0-9]/g, '') || 'member';
-                let username = baseUser;
-                let counter = 1;
-                while (cmsData.members.some(m => m.username.toLowerCase() === username.toLowerCase())) {
-                    username = baseUser + counter++;
-                }
                 mem = {
-                    id: 'mem-' + Date.now(),
+                    id: newId,
                     name,
                     email: normalizedEmail,
                     wa: '',
@@ -1861,17 +1895,18 @@
                     district: 'Galur',
                     address: 'Silakan lengkapi alamat di tab Edit Akun',
                     username,
-                    password: 'google-' + Math.random().toString(36).slice(2, 8),
+                    password: tempPassword,
                     authProvider: 'google'
                 };
                 cmsData.members.push(mem);
                 saveCmsData();
-                showToast(`Akun Member baru berhasil dibuat & terkoneksi Google (${normalizedEmail})!`);
+                showToast(`Akun Member baru berhasil dibuat & tersimpan di Supabase (${normalizedEmail})!`);
             } else {
                 mem.authProvider = 'google';
                 saveCmsData();
-                showToast(`Berhasil masuk sebagai ${mem.name} dengan Google!`);
+                showToast(`Berhasil masuk sebagai ${mem.name}!`);
             }
+
             currentUser = { role: 'member', id: mem.id };
             closeGoogleAuthModal();
             closeAuthModal();
