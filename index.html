@@ -547,7 +547,15 @@
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap</label><input id="mem-edit-address" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
                 <div><label class="block text-xs font-semibold text-slate-600 mb-1">Username</label><input id="mem-edit-username" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
-                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru (kosongkan jika tetap)</label><input id="mem-edit-password" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru (kosongkan jika tetap)</label>
+                    <div class="relative">
+                        <input id="mem-edit-password" type="password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm">
+                        <button type="button" onclick="togglePasswordVisibility('mem-edit-password', this)" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none" aria-label="Tampilkan atau sembunyikan password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Simpan Perubahan</button>
             </form>
         </div>
@@ -806,7 +814,15 @@
                 </div>
                 <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
                     <div><label class="block text-xs font-semibold text-slate-600 mb-1">Username Admin</label><input id="set-admin-user" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
-                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Password Admin Baru</label><input id="set-admin-pass" type="password" placeholder="Kosongkan jika tetap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Password Admin Baru</label>
+                        <div class="relative">
+                            <input id="set-admin-pass" type="password" placeholder="Kosongkan jika tetap" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm">
+                            <button type="button" onclick="togglePasswordVisibility('set-admin-pass', this)" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none" aria-label="Tampilkan atau sembunyikan password">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Simpan Pengaturan</button>
             </form>
@@ -869,7 +885,12 @@
                 <!-- FORM LOGIN MEMBER -->
                 <form id="login-form" onsubmit="handleMemberLogin(event)" class="space-y-3.5">
                     <input id="login-username" type="text" required placeholder="Username atau Alamat Email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
-                    <input id="login-password" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+                    <div class="relative">
+                        <input id="login-password" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+                        <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none" aria-label="Tampilkan atau sembunyikan password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
                     <div class="flex justify-end">
                         <button type="button" onclick="openForgotModal()" class="text-xs font-bold text-blue-600 hover:underline">
                             Lupa username atau password?
@@ -921,7 +942,12 @@
                     <input id="reg-acc-district" type="text" required placeholder="Kecamatan (contoh: Galur, Lendah, Srandakan)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
                     <input id="reg-acc-address" type="text" required placeholder="Alamat Lengkap (Dusun, RT/RW, Desa)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     <input id="reg-acc-user" type="text" required placeholder="Buat Username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <input id="reg-acc-pass" type="password" required placeholder="Buat Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <div class="relative">
+                        <input id="reg-acc-pass" type="password" required placeholder="Buat Password" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm">
+                        <button type="button" onclick="togglePasswordVisibility('reg-acc-pass', this)" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none" aria-label="Tampilkan atau sembunyikan password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
                     <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Daftar Member Sekarang</button>
                 </form>
             </div>
@@ -1039,7 +1065,12 @@
             </div>
             <form onsubmit="handleTutorLogin(event)" class="p-6 space-y-3.5">
                 <input id="tutor-login-user" type="text" required placeholder="Username Tentor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                <input id="tutor-login-pass" type="password" required placeholder="Password Tentor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <div class="relative">
+                    <input id="tutor-login-pass" type="password" required placeholder="Password Tentor" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm">
+                    <button type="button" onclick="togglePasswordVisibility('tutor-login-pass', this)" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none" aria-label="Tampilkan atau sembunyikan password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Masuk ke Portal Tentor</button>
             </form>
         </div>
@@ -1054,7 +1085,12 @@
             </div>
             <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-3.5">
                 <input id="admin-login-username" type="text" required placeholder="Username Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                <input id="admin-login-password" type="password" required placeholder="Password Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <div class="relative">
+                    <input id="admin-login-password" type="password" required placeholder="Password Admin" class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm">
+                    <button type="button" onclick="togglePasswordVisibility('admin-login-password', this)" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 focus:outline-none" aria-label="Tampilkan atau sembunyikan password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Masuk Dashboard Admin</button>
             </form>
         </div>
@@ -1396,6 +1432,20 @@
         let currentUser = null; // null (Tamu) | { role: 'member'|'tutor'|'admin', id?: string }
 
         const formatRupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
         function getLevelGroup(lvl) {
             const s = String(lvl || '').toLowerCase();
             if (s.includes('calistung')) return 'Calistung';
