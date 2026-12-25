@@ -2048,11 +2048,21 @@ async function upsertProgramToSupabasePost(prog, authorUuid = null) {
 
         function openAdminAuthModal() { document.getElementById('admin-auth-modal').classList.remove('hidden'); }
         function closeAdminAuthModal() { document.getElementById('admin-auth-modal').classList.add('hidden'); }
-        function handleAdminLogin(e) {
+        async function handleAdminLogin(e) {
             e.preventDefault();
             const u = document.getElementById('admin-login-username').value.trim();
             const p = document.getElementById('admin-login-password').value;
-            if (u === cmsData.admin.username && p === cmsData.admin.password) {
+                if (u === cmsData.admin.username && p === cmsData.admin.password) {
+                if (typeof supabaseClient !== 'undefined') {
+                    const { error: authError } = await supabaseClient.auth.signInWithPassword({
+                        email: 'dwipurnama471@gmail.com',
+                        password: p
+                    });
+                    if (authError) {
+                        showToast('Login Supabase gagal: ' + authError.message);
+                        return;
+                    }
+                }
                 currentUser = { role: 'admin' };
                 closeAdminAuthModal(); updateAuthNav(); showView('admin');
             } else showToast('Username atau password Admin salah.');
