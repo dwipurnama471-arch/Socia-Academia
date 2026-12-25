@@ -2398,16 +2398,25 @@ async function upsertProgramToSupabasePost(prog, authorUuid = null) {
             });
             e.target.reset(); saveCmsData(); renderAdminView(); showToast('Akun Tentor dibuat.');
         }
-        function addAdminProgram(e) {
+        async function addAdminProgram(e) {
             e.preventDefault();
-            cmsData.programs.push({
+            const newProgram = {
                 id: 'prog-' + Date.now(),
                 name: document.getElementById('prog-name').value.trim(),
                 level: document.getElementById('prog-level').value,
                 price: Number(document.getElementById('prog-price').value),
                 promoPrice: Number(document.getElementById('prog-promo').value),
                 unit: '/ bulan', badge: 'Baru', desc: document.getElementById('prog-desc').value.trim()
-            });
+            };
+
+            let authorUuid = null;
+            if (typeof supabaseClient !== 'undefined') {
+                const { data: authData } = await supabaseClient.auth.getUser();
+                authorUuid = authData?.user?.id || null;
+            }
+
+            cmsData.programs.push(newProgram);
+            await upsertProgramToSupabasePost(newProgram, authorUuid);
             e.target.reset(); saveCmsData(); renderPublicView(); renderAdminView(); showToast('Program ditambahkan.');
         }
         function addAdminSchedule(e) {
