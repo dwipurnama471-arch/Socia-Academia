@@ -2363,6 +2363,7 @@ if (tutorSelect) {
         tutors.map(t => `<option value="${t.id}">${t.name || t.full_name || t.id}</option>`).join('');
     if (prev) tutorSelect.value = prev;
 }
+            if (typeof renderAdminTutors === 'function') renderAdminTutors();
 
             document.getElementById('adm-promos-list').innerHTML = cmsData.promos.map(pr => `
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center text-xs sm:text-sm"><div><strong>${pr.code}</strong> — Potongan ${formatRupiah(pr.amount)}</div><button onclick="deleteAdminItem('promos','${pr.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
