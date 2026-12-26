@@ -2415,8 +2415,86 @@ if (tutorSelect) {
                 username: document.getElementById('tut-user').value.trim(),
                 password: document.getElementById('tut-pass').value
             });
-            e.target.reset(); saveCmsData(); renderAdminView(); showToast('Akun Tentor dibuat.');
+            e.target.reset(); saveCmsData(); renderAdminView(); renderAdminTutors(); showToast('Akun Tentor dibuat.');
         }
+        function renderAdminTutors() {
+    const listEl = document.getElementById('adm-tutors-list');
+    if (!listEl) return;
+    const tutors = Array.isArray(cmsData?.tutors) ? cmsData.tutors : [];
+    if (!tutors.length) {
+        listEl.innerHTML = '<div class="col-span-full bg-white p-4 rounded-2xl border border-slate-200 text-sm text-slate-500">Belum ada data tentor.</div>';
+        return;
+    }
+    listEl.innerHTML = tutors.map((t, idx) => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div>
+                <div class="font-semibold text-slate-900">${t.name || t.full_name || 'Tentor'}</div>
+                <div class="text-xs text-slate-500">${t.subject || '-'} • @${t.username || '-'}</div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+                <button type="button" onclick="editAdminTutor(${idx})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium">Edit</button>
+                <button type="button" onclick="resetAdminTutorPass(${idx})" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-medium">Reset Pass</button>
+                <button type="button" onclick="payAdminTutor(${idx})" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium">Catat Bayar</button>
+                <button type="button" onclick="deleteAdminTutor(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium">Hapus</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function editAdminTutor(idx) {
+    const t = cmsData.tutors?.[idx];
+    if (!t) return;
+    const name = prompt('Nama Tentor:', t.name || '');
+    if (name === null) return;
+    const subject = prompt('Bidang:', t.subject || '');
+    if (subject === null) return;
+    const username = prompt('Username Tentor:', t.username || '');
+    if (username === null) return;
+    t.name = name.trim() || t.name;
+    t.subject = subject.trim() || t.subject;
+    t.username = username.trim() || t.username;
+    saveCmsData(); renderAdminTutors();
+    if (typeof syncScheduleTutorDropdown === 'function') syncScheduleTutorDropdown();
+    showToast('Data tentor diperbarui.');
+}
+
+function resetAdminTutorPass(idx) {
+    const t = cmsData.tutors?.[idx];
+    if (!t) return;
+    const pass = prompt(`Password baru untuk ${t.name || 'tentor'}:`);
+    if (!pass) return;
+    t.password = pass;
+    saveCmsData();
+    showToast('Password lokal tentor direset. (Jika akun Supabase Auth, reset lewat email/Dashboard Supabase.)');
+}
+
+function deleteAdminTutor(idx) {
+    const t = cmsData.tutors?.[idx];
+    if (!t) return;
+    if (!confirm(`Hapus tentor "${t.name || t.username}"?`)) return;
+    cmsData.tutors.splice(idx, 1);
+    saveCmsData(); renderAdminTutors();
+    if (typeof syncScheduleTutorDropdown === 'function') syncScheduleTutorDropdown();
+    showToast('Tentor dihapus.');
+}
+
+function payAdminTutor(idx) {
+    const t = cmsData.tutors?.[idx];
+    if (!t) return;
+    const nominalStr = prompt(`Nominal pembayaran untuk ${t.name || 'tentor'} (angka saja, mis: 200000):`);
+    const amount = Number(String(nominalStr || '').replace(/[^0-9]/g, ''));
+    if (!amount) return;
+    cmsData.tutorPayments = Array.isArray(cmsData.tutorPayments) ? cmsData.tutorPayments : [];
+    cmsData.tutorPayments.push({
+        id: 'pay-' + Date.now(),
+        tutorId: t.id,
+        tutorName: t.name || t.username || 'Tentor',
+        amount,
+        date: new Date().toISOString().slice(0, 10)
+    });
+    saveCmsData();
+    showToast(`Pembayaran Rp ${amount.toLocaleString('id-ID')} dicatat.`);
+}
         async function addAdminProgram(e) {
             e.preventDefault();
             const newProgram = {
