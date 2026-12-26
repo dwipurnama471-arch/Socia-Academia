@@ -2354,6 +2354,15 @@ async function upsertProgramToSupabasePost(prog, authorUuid = null) {
             document.getElementById('adm-schedules-list').innerHTML = cmsData.schedules.map(s => `
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center text-xs sm:text-sm"><div><strong>[${s.level}] ${s.subject}</strong> — ${s.days} (${s.time})</div><button onclick="deleteAdminItem('schedules','${s.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
             `).join('');
+            const tutorSelect = document.getElementById('sched-tutor-id');
+if (tutorSelect) {
+    const tutors = Array.isArray(cmsData?.tutors) ? cmsData.tutors : [];
+    const prev = tutorSelect.value;
+    tutorSelect.innerHTML =
+        '<option value="">-- Pilih Tentor --</option>' +
+        tutors.map(t => `<option value="${t.id}">${t.name || t.full_name || t.id}</option>`).join('');
+    if (prev) tutorSelect.value = prev;
+}
 
             document.getElementById('adm-promos-list').innerHTML = cmsData.promos.map(pr => `
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 flex justify-between items-center text-xs sm:text-sm"><div><strong>${pr.code}</strong> — Potongan ${formatRupiah(pr.amount)}</div><button onclick="deleteAdminItem('promos','${pr.id}')" class="text-red-500"><i class="fa-solid fa-trash text-xs"></i></button></div>
